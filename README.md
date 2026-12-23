@@ -1,4 +1,4 @@
-# sthk笔试平台 · A1 退货入库
+# VernexAI笔试平台 · A1 退货入库
 
 **领取后 24 小时，只交一个完整仓库 ZIP。** 请先阅读 [A1 题目与验收说明](statement.md)，正文要求与验收口径均以 `statement.md` 为准；工具、Hook 和套件规则见 [考生须知](docs/candidate-rules.md)。三种客户端的项目 Hook 已预置但默认不记录，[授权与自检](exam/HOOKS.md) 自愿，缺日志不扣分。
 
