@@ -1,0 +1,81 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$(git rev-parse --show-toplevel)/exam/record.py\" codex",
+            "commandWindows": "python -I exam/record.py codex"
+          }
+        ]
+      }
+    ]
+  }
+}

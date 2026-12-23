@@ -1,0 +1,48 @@
+{
+  "sthk-local-evidence": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python -I exam/record.py antigravity"
+      }
+    ],
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python -I exam/record.py antigravity"
+      }
+    ],
+    "PostInvocation": [
+      {
+        "type": "command",
+        "command": "python -I exam/record.py antigravity"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I exam/record.py antigravity"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I exam/record.py antigravity"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "command": "python -I exam/record.py antigravity"
+      }
+    ]
+  }
+}
