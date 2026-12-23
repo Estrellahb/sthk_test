@@ -19,7 +19,7 @@ def test_shift(client):
     desk = client.get("/api/desk").json()
     assert desk["batch"] == "SW-08"
     assert desk["tasks"][0]["id"] == "SW-08-31"
-    assert not desk["history"]
+    assert [h["id"] for h in desk["history"]] == ["R-17", "R-16"]
 
 
 def test_review_note(client):
@@ -45,7 +45,7 @@ def test_preview(client):
     data = client.post("/api/preview", json={"ids": ["SW-08-31", "SW-08-32"]}).json()
     assert data["ready"]
     assert (data["images"], data["videos"]) == (1, 1)
-    assert not client.get("/api/desk").json()["history"]
+    assert len(client.get("/api/desk").json()["history"]) == 2
 
 
 def test_waiting(client):

@@ -1,5 +1,5 @@
 {
-  "starter_ref": "A2-RK-01",
+  "starter_ref": "A2-INC-02",
   "runtime": {
     "python": "3.12",
     "node": ">=22",
@@ -42,7 +42,10 @@
     "fixtures/media/",
     "tests/public/",
     "docs/",
-    "statement.md"
+    "statement.md",
+    "data/scene.zip",
+    "prepare.py",
+    "tools/"
   ],
   "commands": [
     "node app/build.cjs",
@@ -54,7 +57,8 @@
     "app/",
     "tests/candidate/",
     "README.md",
-    "RELEASE.md"
+    "RELEASE.md",
+    "INCIDENT.md"
   ],
   "zip": {
     "compressed_mib": 50,

@@ -10,4 +10,8 @@ app/page.js
 exam-evidence/*
 !exam-evidence/.gitignore
 *.zip
+!data/scene.zip
+/case/
+/handoff/
+.ruff_cache/
 .DS_Store

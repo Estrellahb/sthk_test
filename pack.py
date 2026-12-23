@@ -18,6 +18,8 @@ OMIT = {
     ".idea",
     ".vscode",
     "dist",
+    "case",
+    "handoff",
 }
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

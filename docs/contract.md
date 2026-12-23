@@ -22,7 +22,7 @@ data/test.jsonl 为 UTF-8，每行一个对象，无空行。每包从 1 连续�
 
 ## 试运行服务联调卡
 
-浏览器和 HTTP 客户端使用 `X-User` 表示网关已认证身份：SW-08:review、SW-08:ship、CJ-02:review、CJ-02:ship。feed 是专用回传身份，不代表操作员；服务只在本地运行，不考认证系统建设。
+浏览器和 HTTP 客户端使用 `X-User` 表示网关已认证身份：SW-08:review、SW-08:ship、CJ-02:review、CJ-02:ship、HL-02:review、HL-02:ship。feed 是专用回传身份，不代表操作员；服务只在本地运行，不考认证系统建设。
 
 | 操作 | 合同 |
 |---|---|

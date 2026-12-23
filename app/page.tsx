@@ -2,16 +2,16 @@ import * as React from "react"
 import {createRoot} from "react-dom/client"
 
 const labels = {pending:"待审", approved:"已通过", returned:"已退回"}
-const accounts = {"SW-08:review":"松湾 · 审核员","SW-08:ship":"松湾 · 交付员","CJ-02:review":"澄江 · 审核员","CJ-02:ship":"澄江 · 交付员"}
+const accounts = {"SW-08:review":"松湾 · 审核员","SW-08:ship":"松湾 · 交付员","CJ-02:review":"澄江 · 审核员","CJ-02:ship":"澄江 · 交付员","HL-02:review":"海岭 · 审核员","HL-02:ship":"海岭 · 交付员"}
 type Task = {
-  id:string, revision:number, edition:number, media:string, decision:keyof typeof labels,
+  job?:string,id:string, revision:number, edition:number, media:string, decision:keyof typeof labels,
   visual:string, manifest:string, unique:boolean, note:string, prompt:string,
   golden_response:string, evidence_region_or_window:string,
   cold:{lane:number,edition:number,result:string}[],
   rubric_criteria:{criterion:string,points:number}[]
 }
 type RecordRow = {id:string,mapping:{id:number,task:string,revision:number}[]}
-type Data = {batch:string,tasks:Task[],history:RecordRow[]}
+type Data = {jobs:{id:string,completed:number,state:string}[],batch:string,tasks:Task[],history:RecordRow[]}
 type PreviewData = {
   ready:boolean,images:number,videos:number,
   rows:{id:string,revision:number,prompt:string,status:string}[]
@@ -43,6 +43,7 @@ function Desk({user}:{user:string}){
   const [key,focus]=React.useState("")
   const [chosen,choose]=React.useState<string[]>([])
   const [summary,show]=React.useState<PreviewData>()
+  const [query,search]=React.useState("")
   const [filter,filterBy]=React.useState("all")
   const [page,go]=React.useState(0)
   const [msg,notice]=React.useState("")
@@ -55,7 +56,7 @@ function Desk({user}:{user:string}){
   }
   React.useEffect(()=>{run(load)},[])
   if(!data)return <main>{msg||"读取批次…"}</main>
-  const items=data.tasks.filter(t=>filter==="all"||filter===t.decision)
+  const items=data.tasks.filter(t=>[t.id,t.prompt,t.job].join(" ").toLowerCase().includes(query.toLowerCase())).filter(t=>filter==="all"||filter===t.decision)
   const shown=items.slice(page*5,page*5+5)
   const current=items.find(i=>i.id===key)||items[0]
   async function preview(){
@@ -81,14 +82,19 @@ function Desk({user}:{user:string}){
   }
   return <main>
     <div className="bar">
-      <div><h1>批次 {data.batch}</h1><p className="muted">共 {data.tasks.length} 道题 · {data.tasks.filter(t=>t.decision==="approved").length} 道审核通过</p></div>
+      <div><h1>项目 {data.batch}</h1><p className="muted">共 {data.tasks.length} 道题 · {data.tasks.filter(t=>t.decision==="approved").length} 道审核通过</p></div>
       <div className="actions"><button onClick={()=>run(load)} disabled={busy}>刷新</button>
       {ship&&<button className="primary" onClick={()=>run(preview)} disabled={busy||!chosen.length}>预览交付 · {chosen.length}</button>}</div>
     </div>
     {msg&&<div className="notice" role="status">{msg}</div>}
+    {data.jobs.length>0&&<details className="jobs">
+      <summary>生产任务 · {data.jobs.length} 批　 /　 R-17　{data.jobs.reduce((n,x)=>n+x.completed,0)} 题</summary>
+      <div className="actions">{data.jobs.map(j=><button key={j.id} onClick={()=>{go(0);focus("");search(j.id)}}>{j.id} · {j.completed} · {j.state}</button>)}</div>
+    </details>}
     <div className="grid"><div>
       <section>
         <div className="bar"><h2>生产清单</h2>
+          <input type="search" aria-label="查找" placeholder="题号、任务或关键词" value={query} onChange={e=>{go(0);focus("");search(e.target.value)}}/>
           <select aria-label="审核结论" value={filter} onChange={e=>{filterBy(e.target.value);go(0);focus("")}}>
             <option value="all">全部状态</option>
             {Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}
@@ -124,15 +130,15 @@ function Desk({user}:{user:string}){
       <section><div className="bar"><h2>交付记录</h2><small>{data.history.length} 个版本</small></div>
         {!data.history.length&&<p className="history muted">本批尚无交付记录</p>}
         {data.history.map(r=><div key={r.id} className="history">
-          <div className="bar"><b>批单 {r.id.slice(0,8)}</b>{ship&&<button onClick={()=>run(()=>download(r.id))}>下载 ZIP</button>}</div>
-          <small>{r.mapping.map(m=>m.id+" → "+m.task+" v"+m.revision).join(" · ")}</small>
+          <div className="bar"><b>批单 {r.id.slice(0,8)} · {r.mapping.length} 题</b>{ship&&<button onClick={()=>run(()=>download(r.id))}>下载 ZIP</button>}</div>
+          <details><summary>查看交付映射</summary><small>{r.mapping.map(m=>m.id+" → "+m.task+" v"+m.revision).join(" · ")}</small></details>
         </div>)}
       </section>
     </div>
     {current&&<section key={current.id+":"+current.revision+":"+current.decision}><article>
       <div className="bar"><h2>{current.id} · v{current.revision}</h2><span className={"tag "+current.decision}>{labels[current.decision]}</span></div>
       <Preview key={current.id} user={user} item={current}/>
-      <p className="muted">题面版 {current.edition} · 清单 {current.manifest} · 唯一性{current.unique?"已确认":"未另签"}</p>
+      <p className="muted">{current.job} 题面版 {current.edition} · 清单 {current.manifest} · 唯一性{current.unique?"已确认":"未另签"}</p>
       <p>{current.cold.map(c=>"路"+c.lane+" "+({correct:"对",wrong:"错",timeout:"超时"}[c.result]||c.result)).join("　")}</p>
       <form onSubmit={save}>
         <label>题面<textarea name="prompt" readOnly={ship} defaultValue={current.prompt}/></label>

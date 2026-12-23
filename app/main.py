@@ -11,36 +11,23 @@ from fastapi import FastAPI, Header, HTTPException
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
+from prepare import CASE, restore
 from .release import build_archive
 from .preview import summarize
 
 ROOT = Path(__file__).resolve().parents[1]
-MEDIA = ROOT / "fixtures/media"
+MEDIA = CASE / "media"
 DB = os.getenv("A2_DB", "a2.sqlite")
 app = FastAPI(title="交付工作台")
 
 
 @contextmanager
 def database():
+    restore(DB)
     db = sqlite3.connect(DB, timeout=10)
     try:
         with db:
             db.execute("BEGIN IMMEDIATE")
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY,batch TEXT,body TEXT)"
-            )
-            db.execute(
-                "CREATE TABLE IF NOT EXISTS releases(id TEXT PRIMARY KEY,batch TEXT,body TEXT,zip BLOB)"
-            )
-            if not db.execute("SELECT 1 FROM tasks LIMIT 1").fetchone():
-                for batch in json.loads((ROOT / "fixtures/shift.json").read_bytes()):
-                    db.executemany(
-                        "INSERT INTO tasks VALUES(?,?,?)",
-                        [
-                            (t["id"], batch["code"], json.dumps(t))
-                            for t in batch["tasks"]
-                        ],
-                    )
             yield db
     finally:
         db.close()
@@ -48,7 +35,7 @@ def database():
 
 def account(user, role=None):
     batch, _, actual = user.partition(":")
-    if batch not in ("SW-08", "CJ-02") or actual not in ("review", "ship"):
+    if batch not in ("SW-08", "CJ-02", "HL-02") or actual not in ("review", "ship"):
         raise HTTPException(403, "账号无效")
     if role and actual != role:
         raise HTTPException(403, "请切换操作角色")
@@ -90,7 +77,12 @@ def desk(x_user: str = Header()):
                 "SELECT body FROM releases WHERE batch=? ORDER BY rowid DESC", (batch,)
             )
         ]
-        return {"batch": batch, "tasks": tasks, "history": history}
+        jobs = (
+            json.loads((CASE / "production/jobs.json").read_bytes())
+            if batch == "SW-08"
+            else []
+        )
+        return {"batch": batch, "tasks": tasks, "history": history, "jobs": jobs}
 
 
 @app.get("/api/media/{key}")
