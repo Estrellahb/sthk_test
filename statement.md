@@ -30,7 +30,7 @@
 
 - 产品源码放在 `app/`，保留 `node app/build.cjs` 构建入口与 `python -m uvicorn app.main:app` 启动入口，数据库路径读取环境变量 `RETURNS_DB`。
 - 自写自动化测试放在 `tests/candidate/test_*.py`，使用 `pytest` 与同步 `httpx` 请求环境变量 `RETURNS_URL` 指向的服务，并在 `README.md` 更新按角色复现与测试步骤。
-- 若参加 30 分 AI 开发套件评测，在 `candidate-agent/AGENTS.md` 及可选辅助文件中沉淀面向原始基础仓的通用开发指引。可另取干净原仓使用自选 Agent 演练公开练习 [P0 说明](practice/P0.md)，练习结果无需提交。
+- AI 开发套件占总分 30 分，请在 `candidate-agent/AGENTS.md` 及可选辅助文件中沉淀面向原始基础仓的通用开发指引；未提交不拦交卷，但该项记 0 分。可另取干净原仓使用自选 Agent 演练公开练习 [P0 说明](practice/P0.md)，练习结果无需提交。
 - 验收环境无外网，产品与测试只允许使用标准库及 `exam/manifest.json` 预装依赖。不得修改原有夹具与官方公开测试，建议统一使用 LF 换行。
 
 ## 验收标准
