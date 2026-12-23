@@ -12,6 +12,10 @@ type Task = {
 }
 type RecordRow = {id:string,mapping:{id:number,task:string,revision:number}[]}
 type Data = {batch:string,tasks:Task[],history:RecordRow[]}
+type PreviewData = {
+  ready:boolean,images:number,videos:number,
+  rows:{id:string,revision:number,prompt:string,status:string}[]
+}
 
 async function request(user:string,path:string,body?:object) {
   const res = await fetch("/api/"+path, {method:body?"POST":"GET",
@@ -38,6 +42,9 @@ function Desk({user}:{user:string}){
   const [data,set]=React.useState<Data>()
   const [key,focus]=React.useState("")
   const [chosen,choose]=React.useState<string[]>([])
+  const [summary,show]=React.useState<PreviewData>()
+  const [filter,filterBy]=React.useState("all")
+  const [page,go]=React.useState(0)
   const [msg,notice]=React.useState("")
   const [busy,lock]=React.useState(false)
   const ship=user.endsWith(":ship")
@@ -48,11 +55,15 @@ function Desk({user}:{user:string}){
   }
   React.useEffect(()=>{run(load)},[])
   if(!data)return <main>{msg||"读取批次…"}</main>
-  const items=data.tasks
+  const items=data.tasks.filter(t=>filter==="all"||filter===t.decision)
+  const shown=items.slice(page*5,page*5+5)
   const current=items.find(i=>i.id===key)||items[0]
+  async function preview(){
+    show(await (await request(user,"preview",{ids:chosen})).json())
+  }
   async function publish(){
     await request(user,"releases",{ids:chosen})
-    choose([]);await load();notice("已生成交付包，请在交付记录中下载。")
+    choose([]);show(undefined);await load();notice("已生成交付包，请在交付记录中下载。")
   }
   async function download(id:string){
     const link=document.createElement("a")
@@ -70,17 +81,25 @@ function Desk({user}:{user:string}){
   }
   return <main>
     <div className="bar">
-      <div><h1>批次 {data.batch}</h1><p className="muted">共 {items.length} 道题 · {items.filter(t=>t.decision==="approved").length} 道审核通过</p></div>
+      <div><h1>批次 {data.batch}</h1><p className="muted">共 {data.tasks.length} 道题 · {data.tasks.filter(t=>t.decision==="approved").length} 道审核通过</p></div>
       <div className="actions"><button onClick={()=>run(load)} disabled={busy}>刷新</button>
-      {ship&&<button className="primary" onClick={()=>run(publish)} disabled={busy||!chosen.length}>生成交付包 · {chosen.length}</button>}</div>
+      {ship&&<button className="primary" onClick={()=>run(preview)} disabled={busy||!chosen.length}>预览交付 · {chosen.length}</button>}</div>
     </div>
     {msg&&<div className="notice" role="status">{msg}</div>}
     <div className="grid"><div>
       <section>
-        <div className="bar"><h2>生产清单</h2><small>点题号查看素材</small></div>
+        <div className="bar"><h2>生产清单</h2>
+          <select aria-label="审核结论" value={filter} onChange={e=>{filterBy(e.target.value);go(0);focus("")}}>
+            <option value="all">全部状态</option>
+            {Object.entries(labels).map(([k,v])=><option key={k} value={k}>{v}</option>)}
+          </select>
+        </div>
         <table><thead><tr>{ship&&<th>选</th>}<th>题号</th><th>类型</th><th>冷测答对</th><th>视觉预审</th><th>审核</th></tr></thead>
-          <tbody>{items.map(t=><tr key={t.id} className={current?.id===t.id?"active":""}>
-            {ship&&<td><input type="checkbox" aria-label={"选择 "+t.id} checked={chosen.includes(t.id)} onChange={e=>choose(e.target.checked?[...chosen,t.id]:chosen.filter(v=>v!==t.id))}/></td>}
+          <tbody>{shown.map(t=><tr key={t.id} className={current?.id===t.id?"active":""}>
+            {ship&&<td><input type="checkbox" aria-label={"选择 "+t.id} checked={chosen.includes(t.id)} onChange={e=>{
+              show(undefined)
+              choose(e.target.checked?[...chosen,t.id]:chosen.filter(v=>v!==t.id))
+            }}/></td>}
             <td><button className="link" onClick={()=>focus(t.id)}>{t.id}</button></td>
             <td>{t.media.endsWith(".mp4")?"视频":"图片"}</td>
             <td>{t.cold.filter(a=>a.result==="correct").length} / {t.cold.length}</td>
@@ -88,7 +107,20 @@ function Desk({user}:{user:string}){
             <td><span className={"tag "+t.decision}>{labels[t.decision]}</span></td>
           </tr>)}</tbody>
         </table>
+        <nav>
+          <small>共 {items.length} 项</small>
+          <button disabled={!page} onClick={()=>{go(page-1);focus(items[(page-1)*5].id)}}>上一页</button>
+          <button disabled={(page+1)*5>=items.length} onClick={()=>{go(page+1);focus(items[(page+1)*5].id)}}>下一页</button>
+        </nav>
       </section>
+      {summary&&<section><article>
+        <div className="bar"><h2>交付预览</h2><small>图片 {summary.images} · 视频 {summary.videos}</small></div>
+        {summary.rows.map((r,i)=><p key={r.id}>{i+1}. {r.id} v{r.revision} · {r.status} · {r.prompt}</p>)}
+        <div className="actions">
+          <button className="primary" disabled={!summary.ready||busy} onClick={()=>run(publish)}>确认交付</button>
+          <button onClick={()=>show(undefined)}>返回清单</button>
+        </div>
+      </article></section>}
       <section><div className="bar"><h2>交付记录</h2><small>{data.history.length} 个版本</small></div>
         {!data.history.length&&<p className="history muted">本批尚无交付记录</p>}
         {data.history.map(r=><div key={r.id} className="history">

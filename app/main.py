@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
 from .release import build_archive
+from .preview import summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 MEDIA = ROOT / "fixtures/media"
@@ -167,6 +168,15 @@ class Selection(BaseModel):
     ids: list[str]
 
 
+@app.post("/api/preview")
+def preview(selection: Selection, x_user: str = Header()):
+    batch = account(x_user, "ship")
+    if not selection.ids or len(set(selection.ids)) != len(selection.ids):
+        raise HTTPException(422, "请选择不重复的题目")
+    with database() as db:
+        return summarize([task(db, batch, key) for key in selection.ids])
+
+
 @app.post("/api/releases")
 def release(selection: Selection, x_user: str = Header()):
     batch = account(x_user, "ship")
@@ -174,8 +184,9 @@ def release(selection: Selection, x_user: str = Header()):
         raise HTTPException(422, "请选择不重复的题目")
     with database() as db:
         items = [task(db, batch, key) for key in selection.ids]
-        if any(t["decision"] != "approved" for t in items):
-            raise HTTPException(409, "请先审核所选题目")
+        summary = summarize(items)
+        if not summary["ready"]:
+            raise HTTPException(409, "有题目未就绪，请先核对清单")
         package, mapping = build_archive(items, MEDIA)
         record = {"id": uuid.uuid4().hex, "mapping": mapping, "by": x_user}
         db.execute(

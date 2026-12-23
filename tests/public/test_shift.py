@@ -39,3 +39,15 @@ def test_handover(client):
         records = list(map(json.loads, z.read("data/test.jsonl").splitlines()))
         assert [r["id"] for r in records] == [1, 2]
         assert all(z.read(r["media"]) for r in records)
+
+
+def test_preview(client):
+    data = client.post("/api/preview", json={"ids": ["SW-08-31", "SW-08-32"]}).json()
+    assert data["ready"]
+    assert (data["images"], data["videos"]) == (1, 1)
+    assert not client.get("/api/desk").json()["history"]
+
+
+def test_waiting(client):
+    result = client.post("/api/releases", json={"ids": ["SW-08-33"]})
+    assert 400 <= result.status_code < 500

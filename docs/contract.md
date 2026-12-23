@@ -30,6 +30,7 @@ data/test.jsonl 为 UTF-8，每行一个对象，无空行。每包从 1 连续�
 | GET /api/media/{题号} | 返回本项目题目的媒体字节 |
 | POST /api/tasks/{题号} | 审核员提交当前 revision 和需要保存的 prompt、golden_response、note 或 decision（approved / returned）。编辑与签出分开操作。成功返回题目 |
 | POST /api/reports/{题号} | 上游 feed 才能使用。提交当前 revision、edition、cold、visual、manifest、unique 的完整收据。cold 中每项有 lane、edition、result。联调可在本地以 feed 身份模拟；不将其开放给页面代签 |
+| POST /api/preview | 本次联调新增。交付员提交与交付相同的 ids，返回按顺序的 rows（id、revision、prompt、status）、images、videos、ready。只预览，不创建交付。保留这个客户端入口，页面交互可自定 |
 | POST /api/releases | 交付员提交非空且无重复的 ids 数组，按请求顺序对当时有效内容直接确认，返回交付记录。旧客户端无预览；新增预览流程可扩展字段或端点 |
 | GET /api/releases/{交付号} | 本项目交付员取包；刷新和重启后仍可取件 |
 

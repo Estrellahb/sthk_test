@@ -2,7 +2,7 @@
 
 **VernexAI 技术笔试 · 全栈 / AI Coding**　｜　24 小时，分两次交付　｜　可使用任意 AI 工具
 
-先看[值班任务](statement.md)，再按需查阅[现场手册](docs/operations.md)、[客户收件合同](docs/contract.md)和[交卷说明](docs/candidate-rules.md)。工作台使用合成图题、视频题和离线上游记录，没有真实客户数据，不调用模型。所有时间以发题方的本场通知为准。
+先看[值班任务](statement.md)和[待审 PR](docs/PR-17.md)，再按需查阅[现场手册](docs/operations.md)、[客户收件合同](docs/contract.md)和[交卷说明](docs/candidate-rules.md)。工作台使用合成图题、视频题和离线上游记录，没有真实客户数据，不调用模型。所有时间以发题方的本场通知为准。
 
 ### 运行本地工作台
 
