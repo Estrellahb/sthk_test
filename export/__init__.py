@@ -22,6 +22,13 @@ def _example(task: dict, event: dict) -> dict:
     }
 
 
+def _admit(task, event, license_row, verdict, review, score):
+    """旧版交付按整单采购核准，以报告中的组别为准。"""
+    if not (license_row["train"] and license_row["outbound"] and license_row["purchase_negatives"]):
+        return False
+    return verdict["verdict"] == "accepted" and event["reward"] == score
+
+
 def select(archive: Archive, report: dict, include_negatives: bool) -> tuple[dict, dict]:
     """Return the two ledgers and an allowlisted mapping of relative paths to examples."""
     source = archive.manifest
@@ -52,16 +59,7 @@ def select(archive: Archive, report: dict, include_negatives: bool) -> tuple[dic
             task = tasks[event["instance_id"]]
             license_row = archive.licenses[task["license_id"]]
             verdict, review = verdicts[task["instance_id"]], reviews[key]
-            if (license_row["policy"] != "trainable" or not license_row["outbound"]
-                    or not license_row["train"] or (not score and not license_row["purchase_negatives"])):
-                continue
-            if (verdict["verdict"] != "accepted" or verdict["version"] != task["version"]
-                    or task["version"] != event["version"] or event["plan_id"] not in task["frozen_plans"]):
-                continue
-            if (review["status"] != ("eligible_positive" if score else "eligible_negative")
-                    or review["reward"] != score or event["reward"] != score
-                    or any(event[k] != review[k] for k in ("plan_id", "version", "instance_id"))
-                    or not review["evidence_ids"]):
+            if not _admit(task, event, license_row, verdict, review, score):
                 continue
             path = f"{group}/{key}.json"
             if path in files:

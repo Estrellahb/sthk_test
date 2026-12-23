@@ -951,11 +951,11 @@
     {
       "instance_id": "field-550",
       "version": "v1",
-      "source_family_id": "harbor",
-      "repo": "confluence/harbor-deck",
+      "source_family_id": "pier",
+      "repo": "confluence/pier-deck",
       "base_commit": "c9adcc2",
       "issue_or_pr": "PR-54",
-      "instruction": "For harbor lift, report the channel with the max signed reading times gain and its scaled value.",
+      "instruction": "For pier lift, report the channel with the max signed reading times gain and its scaled value.",
       "license_id": "arc",
       "frozen_plans": [
         "550-p1",

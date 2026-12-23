@@ -24,8 +24,13 @@ class WorkflowTests(unittest.TestCase):
             self.assertEqual(plans["C"]["calls"]["register"], 1)
             self.assertIsNone(plans["C"]["receipt_id"])
 
+    def test_template_isolation(self):
+        try:
+            static_check()
+        except ValueError as error:
+            self.fail(str(error))
+
     def test_public_example(self):
-        static_check()
         expected = {"channel": "P", "value": 2}
         self.assertEqual(solve_case("original"), expected)
         with TemporaryDirectory() as root:

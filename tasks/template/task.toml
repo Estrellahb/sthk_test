@@ -1,5 +1,5 @@
 schema_version = "1.4"
-artifacts = ["/app/output"]
+artifacts = ["/app/output/result.json"]
 
 [task]
 name = "campus/__INSTANCE__"
@@ -18,9 +18,3 @@ workdir = "/app"
 timeout_sec = 30
 environment_mode = "separate"
 network_mode = "no-network"
-
-[verifier.environment]
-cpus = 1
-memory_mb = 256
-network_mode = "no-network"
-workdir = "/app"

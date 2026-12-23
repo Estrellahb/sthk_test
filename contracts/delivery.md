@@ -55,6 +55,12 @@
 
 ## 核准与交付
 
+审计与导出分别验收。`export.select(archive, report, include_negatives)` 还会收到独立构造的报告。核准清单限定候选范围，但不能代替交付时的复核。调用 `export.run` 时只用当前档案和报告，不重新运行审计。
+
+- 批次不匹配、来源非正式、到货账不全或核准 ID 不存在时，拒绝整个请求（`ValueError`），不落包。
+- 对能关联到来源的每条核准项，按交付时授权和当前题版复核。题目、题版、冻结槽、运行号、替代关系和判分须能相互印证；运行审核行的 `evidence_ids` 非空，且与原运行证据 ID 集合相同。审批过期、证据串行或不符合目标分包资格时剔除该项，保留其他合格项，不改到货数。
+- 正、负样本分别准入。未另购负样本不影响正包；即使显式开启负包，未获准的失败轨迹也不得交付。写包、字段清理与校验工具可直接复用。
+
 [报告结构](schemas/audit_report.json)中两栏各自统计 `raw_attempts / valid_runs / pass_runs`（全部尝试、有效 0 或 1 分行数、有效 1 分行数），保留每条尝试，不因题目拒收截断原始收货统计。停用版结果不计有效标定。`synthetic_rehearsal` 按流水线终态单列，`family_count` 按题族去重，绝不用于正式标定或导出。
 
 - `approved.positives / negatives` 是核准的运行号列表，均须是 **vendor_delivery、当前有效题版、accepted、允许外发且获准训练**。只有 `trainable` 且两个许可均为真才可能入包；`local_review_only` 不得外发，`blocked_no_train` 不得训练。正包只收 `eligible_positive`，负包还须 `purchase_negatives=true` 且 `eligible_negative`。开关只控制是否实际写负包，不能扩大授权。两个包都不得收练习、作弊、伪造、无效或缺证记录。
