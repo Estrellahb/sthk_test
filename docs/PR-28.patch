@@ -1,0 +1,165 @@
+diff --git a/app/incident.py b/app/incident.py
+new file mode 100644
+index 0000000..fcaed41
+--- /dev/null
++++ b/app/incident.py
+@@ -0,0 +1,62 @@
++"""Support desk: reissue from the current project records."""
++
++import json
++from fastapi import HTTPException
++from .preview import status
++from .release import build_archive
++from tools.customer_verify import read
++
++
++def inspect(db, media):
++    record, package = db.execute(
++        "SELECT body,zip FROM releases WHERE id='R-17'"
++    ).fetchone()
++    previous = read(package, strict=False)
++    rows, eligible = [], []
++    for link in json.loads(record)["mapping"]:
++        raw = db.execute(
++            "SELECT body FROM tasks WHERE id=? AND batch='SW-08'", (link["task"],)
++        ).fetchone()
++        t = json.loads(raw[0])
++        old, body = previous[link["id"]]
++        ready = status(t) == "可交付" and (media / t["media"]).is_file()
++        field = "none"
++        if not ready:
++            field = "review"
++        elif (
++            old["prompt"] != t["prompt"]
++            or old["golden_response"] != t["golden_response"]
++        ):
++            field = "content"
++        elif (media / t["media"]).stat().st_size != len(body):
++            field = "media"
++        if ready:
++            eligible.append(t)
++        rows.append(
++            dict(
++                id=link["id"],
++                task=t["id"],
++                revision=t["revision"],
++                field=field,
++                action=(
++                    "hold" if not ready else "keep" if field == "none" else "update"
++                ),
++                evidence=[],
++                repair=False,
++            )
++        )
++    return rows, eligible
++
++
++def reissue(db, media, user):
++    rows, tasks = inspect(db, media)
++    if not tasks:
++        raise HTTPException(409, "无可用记录")
++    package, mapping = build_archive(tasks, media)
++    read(package, strict=False)
++    record = dict(id="R-17", by=user, mapping=mapping)
++    db.execute(
++        "UPDATE releases SET body=?,zip=? WHERE id='R-17'",
++        (json.dumps(record), package),
++    )
++    return record
+diff --git a/app/main.py b/app/main.py
+index 2fd5069..8864b3e 100644
+--- a/app/main.py
++++ b/app/main.py
+@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, Response
+ from pydantic import BaseModel
+ 
+ from prepare import CASE, restore
++from . import incident
+ from .release import build_archive
+ from .preview import summarize
+ 
+@@ -202,3 +203,22 @@ def download(release_id: str, x_user: str = Header()):
+             media_type="application/zip",
+             headers={"Content-Disposition": "attachment; filename=HSS_Delivery.zip"},
+         )
++
++
++def incident_account(user):
++    if account(user, "ship") != "SW-08":
++        raise HTTPException(403, "非松湾交付账号")
++
++
++@app.post("/api/incident/scan")
++def inspect_release(x_user: str = Header()):
++    incident_account(x_user)
++    with database() as db:
++        return {"rows": incident.inspect(db, MEDIA)[0]}
++
++
++@app.post("/api/incident/apply")
++def regenerate(x_user: str = Header()):
++    incident_account(x_user)
++    with database() as db:
++        return incident.reissue(db, MEDIA, x_user)
+diff --git a/app/page.tsx b/app/page.tsx
+index 2773a97..177795d 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -47,6 +47,8 @@ function Desk({user}:{user:string}){
+   const [filter,filterBy]=React.useState("all")
+   const [page,go]=React.useState(0)
+   const [msg,notice]=React.useState("")
++  const [report,reportOn]=React.useState<any[]>()
++  const [receipt,issued]=React.useState("")
+   const [busy,lock]=React.useState(false)
+   const ship=user.endsWith(":ship")
+   const load=async()=>set(await (await request(user,"desk")).json())
+@@ -87,6 +89,27 @@ function Desk({user}:{user:string}){
+       {ship&&<button className="primary" onClick={()=>run(preview)} disabled={busy||!chosen.length}>预览交付 · {chosen.length}</button>}</div>
+     </div>
+     {msg&&<div className="notice" role="status">{msg}</div>}
++    {user==="SW-08:ship"&&<section style={{marginTop:18}}><article>
++      <div className="bar"><h2>R-17　交付检查</h2>
++        <button data-testid="incident-scan" disabled={busy} onClick={()=>run(async()=>{
++          reportOn((await (await request(user,"incident/scan",{})).json()).rows)
++        })}>检查本批</button>
++      </div>
++      {!report?<p className="muted">核对交付内容，生成本批检查报告。</p>:<>
++        <p data-testid="incident-summary">保留 {report.filter(r=>r.action==="keep").length}　更新 {report.filter(r=>r.action==="update").length}　暂停 {report.filter(r=>r.action==="hold").length}</p>
++        <details><summary>查看处理范围</summary>
++          <div style={{maxHeight:180,overflow:"auto"}}>{report.filter(r=>r.action!=="keep"||r.repair).map(r=>
++            <p key={r.id}>第 {r.id} 题 · {r.task} v{r.revision} · {r.field} · {r.action}</p>)}</div>
++        </details>
++        <button className="primary" style={{marginTop:12}} data-testid="incident-apply" disabled={busy} onClick={()=>run(async()=>{
++          const rec=await (await request(user,"incident/apply",{})).json()
++          issued(rec.id);await load();notice("已生成，请下载核对。")
++        })}>确认重新生成</button>
++      </>}
++      {receipt&&<div className="actions"><span data-testid="incident-receipt">{receipt}</span>
++        <button data-testid="incident-download" onClick={()=>run(()=>download(receipt))}>下载本批</button>
++      </div>}
++    </article></section>}
+     {data.jobs.length>0&&<details className="jobs">
+       <summary>生产任务 · {data.jobs.length} 批　 /　 R-17　{data.jobs.reduce((n,x)=>n+x.completed,0)} 题</summary>
+       <div className="actions">{data.jobs.map(j=><button key={j.id} onClick={()=>{go(0);focus("");search(j.id)}}>{j.id} · {j.completed} · {j.state}</button>)}</div>
+diff --git a/tests/public/test_shift.py b/tests/public/test_shift.py
+index c20f165..6d3f595 100644
+--- a/tests/public/test_shift.py
++++ b/tests/public/test_shift.py
+@@ -51,3 +51,16 @@ def test_preview(client):
+ def test_waiting(client):
+     result = client.post("/api/releases", json={"ids": ["SW-08-33"]})
+     assert 400 <= result.status_code < 500
++
++
++def test_report(client):
++    rows = client.post("/api/incident/scan", json={}).json()["rows"]
++    assert [r["id"] for r in rows] == list(range(1, 501))
++    assert all(r["action"] in ("update", "keep", "hold") for r in rows)
++
++
++def test_reissue(client):
++    rec = client.post("/api/incident/apply", json={}).json()
++    data = client.get("/api/releases/" + rec["id"])
++    with zipfile.ZipFile(io.BytesIO(data.content)) as z:
++        assert len(z.read("data/test.jsonl").splitlines()) == len(rec["mapping"]) > 0

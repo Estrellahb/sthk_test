@@ -12,6 +12,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
 from prepare import CASE, restore
+from . import incident
 from .release import build_archive
 from .preview import summarize
 
@@ -202,3 +203,22 @@ def download(release_id: str, x_user: str = Header()):
             media_type="application/zip",
             headers={"Content-Disposition": "attachment; filename=HSS_Delivery.zip"},
         )
+
+
+def incident_account(user):
+    if account(user, "ship") != "SW-08":
+        raise HTTPException(403, "非松湾交付账号")
+
+
+@app.post("/api/incident/scan")
+def inspect_release(x_user: str = Header()):
+    incident_account(x_user)
+    with database() as db:
+        return {"rows": incident.inspect(db, MEDIA)[0]}
+
+
+@app.post("/api/incident/apply")
+def regenerate(x_user: str = Header()):
+    incident_account(x_user)
+    with database() as db:
+        return incident.reissue(db, MEDIA, x_user)

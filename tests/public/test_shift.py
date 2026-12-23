@@ -51,3 +51,16 @@ def test_preview(client):
 def test_waiting(client):
     result = client.post("/api/releases", json={"ids": ["SW-08-33"]})
     assert 400 <= result.status_code < 500
+
+
+def test_report(client):
+    rows = client.post("/api/incident/scan", json={}).json()["rows"]
+    assert [r["id"] for r in rows] == list(range(1, 501))
+    assert all(r["action"] in ("update", "keep", "hold") for r in rows)
+
+
+def test_reissue(client):
+    rec = client.post("/api/incident/apply", json={}).json()
+    data = client.get("/api/releases/" + rec["id"])
+    with zipfile.ZipFile(io.BytesIO(data.content)) as z:
+        assert len(z.read("data/test.jsonl").splitlines()) == len(rec["mapping"]) > 0

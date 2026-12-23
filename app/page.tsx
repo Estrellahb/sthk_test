@@ -47,6 +47,8 @@ function Desk({user}:{user:string}){
   const [filter,filterBy]=React.useState("all")
   const [page,go]=React.useState(0)
   const [msg,notice]=React.useState("")
+  const [report,reportOn]=React.useState<any[]>()
+  const [receipt,issued]=React.useState("")
   const [busy,lock]=React.useState(false)
   const ship=user.endsWith(":ship")
   const load=async()=>set(await (await request(user,"desk")).json())
@@ -87,6 +89,27 @@ function Desk({user}:{user:string}){
       {ship&&<button className="primary" onClick={()=>run(preview)} disabled={busy||!chosen.length}>预览交付 · {chosen.length}</button>}</div>
     </div>
     {msg&&<div className="notice" role="status">{msg}</div>}
+    {user==="SW-08:ship"&&<section style={{marginTop:18}}><article>
+      <div className="bar"><h2>R-17　交付检查</h2>
+        <button data-testid="incident-scan" disabled={busy} onClick={()=>run(async()=>{
+          reportOn((await (await request(user,"incident/scan",{})).json()).rows)
+        })}>检查本批</button>
+      </div>
+      {!report?<p className="muted">核对交付内容，生成本批检查报告。</p>:<>
+        <p data-testid="incident-summary">保留 {report.filter(r=>r.action==="keep").length}　更新 {report.filter(r=>r.action==="update").length}　暂停 {report.filter(r=>r.action==="hold").length}</p>
+        <details><summary>查看处理范围</summary>
+          <div style={{maxHeight:180,overflow:"auto"}}>{report.filter(r=>r.action!=="keep"||r.repair).map(r=>
+            <p key={r.id}>第 {r.id} 题 · {r.task} v{r.revision} · {r.field} · {r.action}</p>)}</div>
+        </details>
+        <button className="primary" style={{marginTop:12}} data-testid="incident-apply" disabled={busy} onClick={()=>run(async()=>{
+          const rec=await (await request(user,"incident/apply",{})).json()
+          issued(rec.id);await load();notice("已生成，请下载核对。")
+        })}>确认重新生成</button>
+      </>}
+      {receipt&&<div className="actions"><span data-testid="incident-receipt">{receipt}</span>
+        <button data-testid="incident-download" onClick={()=>run(()=>download(receipt))}>下载本批</button>
+      </div>}
+    </article></section>}
     {data.jobs.length>0&&<details className="jobs">
       <summary>生产任务 · {data.jobs.length} 批　 /　 R-17　{data.jobs.reduce((n,x)=>n+x.completed,0)} 题</summary>
       <div className="actions">{data.jobs.map(j=><button key={j.id} onClick={()=>{go(0);focus("");search(j.id)}}>{j.id} · {j.completed} · {j.state}</button>)}</div>
