@@ -1,0 +1,41 @@
+import io
+import json
+import zipfile
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app import main
+
+
+@pytest.fixture()
+def client(tmp_path, monkeypatch):
+    monkeypatch.setattr(main, "DB", tmp_path / "day.sqlite")
+    with TestClient(main.app, headers={"X-User": "SW-08:ship"}) as api:
+        yield api
+
+
+def test_shift(client):
+    desk = client.get("/api/desk").json()
+    assert desk["batch"] == "SW-08"
+    assert desk["tasks"][0]["id"] == "SW-08-31"
+    assert not desk["history"]
+
+
+def test_review_note(client):
+    response = client.post(
+        "/api/tasks/SW-08-31",
+        headers={"X-User": "SW-08:review"},
+        json={"revision": 1, "note": "已复核"},
+    )
+    assert response.json()["note"] == "已复核"
+
+
+def test_handover(client):
+    shipment = client.post("/api/releases", json={"ids": ["SW-08-31", "SW-08-32"]})
+    assert shipment.status_code == 200
+    data = client.get("/api/releases/" + shipment.json()["id"])
+    with zipfile.ZipFile(io.BytesIO(data.content)) as z:
+        records = list(map(json.loads, z.read("data/test.jsonl").splitlines()))
+        assert [r["id"] for r in records] == [1, 2]
+        assert all(z.read(r["media"]) for r in records)

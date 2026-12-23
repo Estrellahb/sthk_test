@@ -2,7 +2,7 @@
   "devDependencies": {
     "typescript": "5.9.3"
   },
-  "name": "returns-demo",
+  "name": "batch-desk",
   "version": "1.0.0",
   "private": true,
   "dependencies": {

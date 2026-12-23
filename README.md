@@ -1,26 +1,24 @@
-# VernexAI笔试平台 · A1 退货入库
+# A2 · 这批数据能发给客户吗？
 
-**领取后 24 小时，只交一个完整仓库 ZIP。** 请先阅读 [A1 题目与验收说明](statement.md)，正文要求与验收口径均以 `statement.md` 为准；工具、Hook 和套件规则见 [考生须知](docs/candidate-rules.md)。三种客户端的项目 Hook 已预置但默认不记录，[授权与自检](exam/HOOKS.md) 自愿，缺日志不扣分。
+**VernexAI 技术笔试 · 全栈 / AI Coding**　｜　24 小时，分两次交付　｜　可使用任意 AI 工具
 
-## 第一次运行
+先看[值班任务](statement.md)，再按需查阅[现场手册](docs/operations.md)、[客户收件合同](docs/contract.md)和[交卷说明](docs/candidate-rules.md)。工作台使用合成图题、视频题和离线上游记录，没有真实客户数据，不调用模型。所有时间以发题方的本场通知为准。
 
-使用 Python 3.12、Node.js 22+ 和新建的 Python 虚拟环境。在仓库根目录执行：
+### 运行本地工作台
+
+在独立目录使用 Python 3.12、Node.js 22+ 和 Chrome / Edge。先激活自己的虚拟环境。
 
     python -m pip install -r requirements.lock
     npm ci --ignore-scripts
     node app/build.cjs
-    python -m uvicorn app.main:app
+    python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 
-访问 http://127.0.0.1:8000/。改 TSX 后重新构建。另开终端运行 python -m pytest tests/public。默认地址可通过 RETURNS_URL 修改。启动时从 fixtures/warehouse.sql 和 business.sql 创建 returns.sqlite；设置 RETURNS_DB 为新文件可从空库重来。无需真实账号、模型或外部服务。
+打开 http://127.0.0.1:8000/ ，右上角切换松湾或澄江的审核员、交付员。点题号看素材。试用从松湾选择一批已经过审的题、交付，再进入交付记录下载 ZIP。前端修改后重新构建。
 
-## 先试一次旧系统
+另开终端运行 `python -m pytest tests/public`。测试自带临时数据库。首次访问工作台从 fixtures/shift.json 载入演示数据，默认库为 a2.sqlite；换到一个新的 `A2_DB` 文件并重启即可单独练习。演示身份只供本机使用，不要将服务暴露到公网。
 
-选 east-support 查东仓 R17：B 可退 4、R 可退 1。切换 west-support 看到不同的 R17。东仓 R02 是要保留的旧结单。再用 east-receiver 在一份临时库试整行入库，观察库存变化。你的任务是替换这种会提前放货的写入方式。登记预报到仓不等于实收或可售。
+### 协作与提交
 
-账号由仓库名 `east` 或 `west`、连字符与角色名拼接而成，收货角色为 `receiver` 与 `receiver2`，质检角色为 `qc` 与 `qc2`，客服角色为 `support`，例如 `east-qc`。API 用 `X-User` 请求头模拟已认证身份，时间使用 UTC 秒。样本包括跨仓同号、同包多行、分箱、超额尝试和旧流水，另有 `RK01` 至 `RK16` 业务单。订单和操作均为合成，商品行宽与数量参考 [Online Retail II](https://doi.org/10.24432/C5CG6D) 冲销单据统计，遵循 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，转换口径见 `fixtures/profile.json`。
+[AGENTS.md](AGENTS.md) 约定本场协作方式。记录默认关闭，缺记录不影响分数。完整仓库在根目录运行 `python pack.py` 打包，个人交卷 ZIP 与客户数据 ZIP 是两个不同文件。
 
-## 交付前
-
-1. 在 `app/` 交付产品，用 `tests/candidate/` 证明核心库存、并发与幂等逻辑可靠，并在此处补上按角色操作的复现步骤。验收无外网，只用 [预装清单](exam/manifest.json)。
-2. 在 candidate-agent/AGENTS.md 留下可给新 Agent 复用的工作方法。与根规则分开。另取干净原仓、开新会话做 [公开练习 P0](practice/P0.md)，不要把练习实现写进正卷。
-3. 关闭服务，检查隐私和限额，排除 node_modules、.venv、数据库和凭据。完整仓库保留隐藏配置；可运行 python pack.py 在父目录生成提交 ZIP。无需 Git 推送、日志上传或另交报告。
+本仓提供试运行服务；发题与锁卷由考务端管理。无需上传到公共 Git 仓、开真实合并请求或向真实客户发件。

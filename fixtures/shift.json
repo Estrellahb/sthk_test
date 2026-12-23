@@ -1,0 +1,420 @@
+[
+  {
+    "code": "SW-08",
+    "project": "松湾",
+    "tasks": [
+      {
+        "id": "SW-08-31",
+        "revision": 1,
+        "edition": 1,
+        "media": "0/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "C",
+        "evidence_region_or_window": "C 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 C 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "approved",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 1"
+      },
+      {
+        "id": "SW-08-32",
+        "revision": 1,
+        "edition": 1,
+        "media": "5/line.mp4",
+        "prompt": "K7 最后停在几号门？只答字母。",
+        "category": "物流场景",
+        "question_type": "时序观察",
+        "golden_response": "B",
+        "evidence_region_or_window": "00:14–00:17 观察 K7 所在列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 B 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "approved",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 2"
+      },
+      {
+        "id": "SW-08-33",
+        "revision": 1,
+        "edition": 1,
+        "media": "1/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "B",
+        "evidence_region_or_window": "B 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 B 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "correct"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "pending",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 1"
+      },
+      {
+        "id": "SW-08-34",
+        "revision": 1,
+        "edition": 1,
+        "media": "2/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "A",
+        "evidence_region_or_window": "A 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 A 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "timeout"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "correct"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "pending",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 2"
+      },
+      {
+        "id": "SW-08-35",
+        "revision": 1,
+        "edition": 1,
+        "media": "3/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "C",
+        "evidence_region_or_window": "C 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 C 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "pending",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 1"
+      },
+      {
+        "id": "SW-08-36",
+        "revision": 1,
+        "edition": 1,
+        "media": "6/line.mp4",
+        "prompt": "K7 最后停在几号门？只答字母。",
+        "category": "物流场景",
+        "question_type": "时序观察",
+        "golden_response": "C",
+        "evidence_region_or_window": "00:14–00:17 观察 K7 所在列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 C 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pending",
+        "unique": false,
+        "manifest": "pending",
+        "decision": "pending",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 2"
+      },
+      {
+        "id": "SW-08-37",
+        "revision": 1,
+        "edition": 1,
+        "media": "4/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "B",
+        "evidence_region_or_window": "B 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 B 门",
+            "points": 1,
+            "note": "组内校对：按门牌验收"
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "approved",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 1"
+      }
+    ]
+  },
+  {
+    "code": "CJ-02",
+    "project": "澄江",
+    "tasks": [
+      {
+        "id": "CJ-02-31",
+        "revision": 1,
+        "edition": 1,
+        "media": "4/dock.png",
+        "prompt": "哪扇门前的包裹最多？只答字母。",
+        "category": "物流场景",
+        "question_type": "空间计数",
+        "golden_response": "B",
+        "evidence_region_or_window": "B 门正下方的包裹列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 B 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "approved",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 1"
+      },
+      {
+        "id": "CJ-02-32",
+        "revision": 1,
+        "edition": 1,
+        "media": "6/line.mp4",
+        "prompt": "K7 最后停在几号门？只答字母。",
+        "category": "物流场景",
+        "question_type": "时序观察",
+        "golden_response": "C",
+        "evidence_region_or_window": "00:14–00:17 观察 K7 所在列",
+        "rubric_criteria": [
+          {
+            "criterion": "结论为 C 门",
+            "points": 1
+          }
+        ],
+        "cold": [
+          {
+            "lane": 1,
+            "edition": 1,
+            "result": "correct"
+          },
+          {
+            "lane": 2,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 3,
+            "edition": 1,
+            "result": "wrong"
+          },
+          {
+            "lane": 4,
+            "edition": 1,
+            "result": "wrong"
+          }
+        ],
+        "visual": "pass",
+        "unique": false,
+        "manifest": "ready",
+        "decision": "approved",
+        "note": "轮班复核，来自测试批次",
+        "owner": "策题组 2"
+      }
+    ]
+  }
+]

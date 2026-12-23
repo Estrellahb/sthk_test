@@ -1,140 +1,201 @@
-"""Warehouse demo. X-User stands for an already authenticated warehouse account."""
+"""Local workbench. The demo gateway supplies the authenticated account in X-User."""
+
+import json
 import os
 import sqlite3
+import uuid
 from contextlib import contextmanager
-from datetime import UTC, datetime
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
+from .release import build_archive
+
 ROOT = Path(__file__).resolve().parents[1]
-DB = os.getenv("RETURNS_DB", "returns.sqlite")
-app = FastAPI()
-
-
-def now():
-    return os.getenv("RETURNS_NOW") or datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+MEDIA = ROOT / "fixtures/media"
+DB = os.getenv("A2_DB", "a2.sqlite")
+app = FastAPI(title="交付工作台")
 
 
 @contextmanager
-def db(write=False):
-    conn = sqlite3.connect(DB)
-    conn.row_factory = sqlite3.Row
+def database():
+    db = sqlite3.connect(DB, timeout=10)
     try:
-        with conn:
-            conn.execute("BEGIN IMMEDIATE" if write else "BEGIN")
-            yield conn
+        with db:
+            db.execute("BEGIN IMMEDIATE")
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS tasks(id TEXT PRIMARY KEY,batch TEXT,body TEXT)"
+            )
+            db.execute(
+                "CREATE TABLE IF NOT EXISTS releases(id TEXT PRIMARY KEY,batch TEXT,body TEXT,zip BLOB)"
+            )
+            if not db.execute("SELECT 1 FROM tasks LIMIT 1").fetchone():
+                for batch in json.loads((ROOT / "fixtures/shift.json").read_bytes()):
+                    db.executemany(
+                        "INSERT INTO tasks VALUES(?,?,?)",
+                        [
+                            (t["id"], batch["code"], json.dumps(t))
+                            for t in batch["tasks"]
+                        ],
+                    )
+            yield db
     finally:
-        conn.close()
+        db.close()
 
 
-with db(True) as conn:
-    if not conn.execute("SELECT 1 FROM sqlite_schema WHERE name='orders'").fetchone():
-        scripts = [ROOT / "fixtures" / name for name in ("warehouse.sql", "business.sql")]
-        seed = "\n".join(p.read_text(encoding="utf-8") for p in scripts if p.exists())
-        conn.executescript("BEGIN IMMEDIATE;\n" + seed + "\nCOMMIT;")
+def account(user, role=None):
+    batch, _, actual = user.partition(":")
+    if batch not in ("SW-08", "CJ-02") or actual not in ("review", "ship"):
+        raise HTTPException(403, "账号无效")
+    if role and actual != role:
+        raise HTTPException(403, "请切换操作角色")
+    return batch
 
 
-def warehouse(c, user, role=None):
-    person = c.execute("SELECT * FROM users WHERE name=?", (user,)).fetchone()
-    if not person or (role and person["role"] != role):
-        raise HTTPException(403, "无操作权限")
-    return person["warehouse"]
+def task(db, batch, key):
+    row = db.execute(
+        "SELECT body FROM tasks WHERE batch=? AND id=?", (batch, key)
+    ).fetchone()
+    if not row:
+        raise HTTPException(404, "题目不存在")
+    return json.loads(row[0])
 
 
 @app.get("/")
-def page():
+def home():
     return FileResponse(ROOT / "app/index.html")
 
 
 @app.get("/page.js")
-def js():
-    return FileResponse(ROOT / "app/page.js", media_type="application/javascript")
+def script():
+    return FileResponse(ROOT / "app/page.js", media_type="text/javascript")
 
 
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+@app.get("/api/desk")
+def desk(x_user: str = Header()):
+    batch = account(x_user)
+    with database() as db:
+        tasks = [
+            json.loads(r[0])
+            for r in db.execute(
+                "SELECT body FROM tasks WHERE batch=? ORDER BY id", (batch,)
+            )
+        ]
+        history = [
+            json.loads(r[0])
+            for r in db.execute(
+                "SELECT body FROM releases WHERE batch=? ORDER BY rowid DESC", (batch,)
+            )
+        ]
+        return {"batch": batch, "tasks": tasks, "history": history}
 
 
-def rows(c, sql, params):
-    return [dict(row) for row in c.execute(sql, params)]
+@app.get("/api/media/{key}")
+def media(key: str, x_user: str = Header()):
+    with database() as db:
+        return FileResponse(MEDIA / task(db, account(x_user), key)["media"])
 
 
-@app.get("/api/forecasts")
-def forecasts(x_user: str = Header()):
-    with db() as c:
-        return rows(c, "SELECT * FROM forecasts WHERE warehouse=? ORDER BY package,sku", (warehouse(c, x_user),))
+class Change(BaseModel):
+    revision: int
+    prompt: str | None = None
+    golden_response: str | None = None
+    note: str | None = None
+    decision: str | None = None
 
 
-@app.get("/api/stock")
-def stock(x_user: str = Header()):
-    with db() as c:
-        return rows(c, "SELECT * FROM stock WHERE warehouse=? ORDER BY sku", (warehouse(c, x_user),))
+@app.post("/api/tasks/{key}")
+def amend(key: str, change: Change, x_user: str = Header()):
+    batch = account(x_user, "review")
+    with database() as db:
+        item = task(db, batch, key)
+        if change.revision != item["revision"]:
+            raise HTTPException(409, "资料已更新，请刷新")
+        updates = change.model_dump(exclude_none=True, exclude={"revision"})
+        if "decision" in updates and updates["decision"] not in (
+            "approved",
+            "returned",
+        ):
+            raise HTTPException(422, "无效结论")
+        if any(
+            not updates[k].strip()
+            for k in ("prompt", "golden_response")
+            if k in updates
+        ):
+            raise HTTPException(422, "内容不能为空")
+        if updates.get("prompt", item["prompt"]) != item["prompt"]:
+            item["edition"] += 1
+        if any(
+            k in updates and item[k] != updates[k]
+            for k in ("prompt", "golden_response")
+        ):
+            item["revision"] += 1
+        item.update(updates)
+        db.execute("UPDATE tasks SET body=? WHERE id=?", (json.dumps(item), key))
+        return item
 
 
-@app.get("/api/orders/{order_id}")
-def order(order_id: str, x_user: str = Header()):
-    with db() as c:
-        key = warehouse(c, x_user), order_id
-        row = c.execute("SELECT * FROM orders WHERE warehouse=? AND order_id=?", key).fetchone()
+class Report(BaseModel):
+    revision: int
+    edition: int
+    cold: list[dict]
+    visual: str
+    manifest: str
+    unique: bool
+
+
+@app.post("/api/reports/{key}")
+def report(key: str, packet: Report, x_user: str = Header()):
+    # The local feeder stands in for an authenticated upstream service.
+    if x_user != "feed":
+        raise HTTPException(403, "仅供上游回传")
+    with database() as db:
+        row = db.execute("SELECT batch FROM tasks WHERE id=?", (key,)).fetchone()
         if not row:
-            raise HTTPException(404, "本仓无此单")
-        lines = rows(c, "SELECT * FROM lines WHERE warehouse=? AND order_id=? ORDER BY sku", key)
-        changes = rows(c, "SELECT * FROM ledger WHERE warehouse=? AND order_id=? ORDER BY at DESC,id DESC LIMIT 20", key)
-        return dict(row) | {"lines": lines, "ledger": changes}
+            raise HTTPException(404, "题目不存在")
+        item = task(db, row[0], key)
+        if (item["revision"], item["edition"]) != (packet.revision, packet.edition):
+            raise HTTPException(409, "回传版本不匹配")
+        item.update(packet.model_dump())
+        db.execute("UPDATE tasks SET body=? WHERE id=?", (json.dumps(item), key))
+        return item
 
 
-class WholeLine(BaseModel):
-    order_id: str
-    sku: str
+class Selection(BaseModel):
+    ids: list[str]
 
 
-@app.post("/api/receive-line")
-def receive(body: WholeLine, x_user: str = Header()):
-    with db(True) as c:
-        location = warehouse(c, x_user, "receiver")
-        key = location, body.order_id, body.sku
-        row = c.execute("SELECT * FROM lines WHERE warehouse=? AND order_id=? AND sku=?", key).fetchone()
-        if not row or row["received"]:
-            raise HTTPException(409, "未授权或已收货")
-        c.execute("UPDATE lines SET received=authorized WHERE warehouse=? AND order_id=? AND sku=?", key)
-        c.execute("UPDATE stock SET available=available+? WHERE warehouse=? AND sku=?", (row["authorized"], location, body.sku))
-        c.execute("INSERT INTO ledger(warehouse,order_id,sku,at,actor,kind,delta) VALUES(?,?,?,?,?,'line',?)",
-                  (*key,now(),x_user,row["authorized"]))
-        c.execute("""UPDATE orders SET status='closed' WHERE warehouse=? AND order_id=?
-                     AND NOT EXISTS(SELECT 1 FROM lines WHERE warehouse=? AND order_id=? AND received<authorized)""",
-                  key[:2]*2)
-        return {"received": row["authorized"]}
+@app.post("/api/releases")
+def release(selection: Selection, x_user: str = Header()):
+    batch = account(x_user, "ship")
+    if not selection.ids or len(set(selection.ids)) != len(selection.ids):
+        raise HTTPException(422, "请选择不重复的题目")
+    with database() as db:
+        items = [task(db, batch, key) for key in selection.ids]
+        if any(t["decision"] != "approved" for t in items):
+            raise HTTPException(409, "请先审核所选题目")
+        package, mapping = build_archive(items, MEDIA)
+        record = {"id": uuid.uuid4().hex, "mapping": mapping, "by": x_user}
+        db.execute(
+            "INSERT INTO releases VALUES(?,?,?,?)",
+            (record["id"], batch, json.dumps(record), package),
+        )
+        return record
 
 
-class Arrival(BaseModel):
-    package: str
-
-
-@app.post("/api/arrivals")
-def arrived(body: Arrival, x_user: str = Header()):
-    """登记预报到仓，不代表实收或可售。"""
-    with db(True) as c:
-        site = warehouse(c, x_user, "receiver")
-        result = c.execute("UPDATE forecasts SET arrived=1 WHERE warehouse=? AND package=?",
-                           (site, body.package))
-        if not result.rowcount:
-            raise HTTPException(404, "本仓无此预报")
-        return {"package": body.package, "arrived": 1}
-
-
-extension = (ROOT / "app/change.py").is_file()
-
-
-@app.get("/api/modules")
-def modules():
-    return {"changes": extension}
-
-
-if extension:
-    from .change import register
-
-    register(app, db, warehouse, rows, now)
+@app.get("/api/releases/{release_id}")
+def download(release_id: str, x_user: str = Header()):
+    batch = account(x_user, "ship")
+    with database() as db:
+        result = db.execute(
+            "SELECT zip FROM releases WHERE batch=? AND id=?", (batch, release_id)
+        ).fetchone()
+        if not result:
+            raise HTTPException(404, "无此交付")
+        return Response(
+            result[0],
+            media_type="application/zip",
+            headers={"Content-Disposition": "attachment; filename=HSS_Delivery.zip"},
+        )

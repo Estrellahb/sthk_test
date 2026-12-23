@@ -1,6 +1,6 @@
 {
-  "problem": "A1",
-  "title": "退货入库",
-  "protocol": "A-H3-v0.8",
-  "starter_ref": "A1-RK-01"
+  "problem": "A2",
+  "title": "这批数据能发给客户吗？",
+  "protocol": "A-H3",
+  "starter_ref": "A2-RK-01"
 }

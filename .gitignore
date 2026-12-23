@@ -8,6 +8,6 @@ __pycache__/
 .env.*
 app/page.js
 exam-evidence/*
-!exam-evidence/.gitkeep
+!exam-evidence/.gitignore
 *.zip
 .DS_Store

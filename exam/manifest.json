@@ -1,5 +1,5 @@
 {
-  "starter_ref": "A1-RK-01",
+  "starter_ref": "A2-RK-01",
   "runtime": {
     "python": "3.12",
     "node": ">=22",
@@ -38,10 +38,11 @@
   "protected": [
     "exam/identity.json",
     "exam/manifest.json",
-    "fixtures/warehouse.sql",
-    "fixtures/business.sql",
-    "fixtures/profile.json",
-    "tests/public/test_warehouse.py"
+    "fixtures/shift.json",
+    "fixtures/media/",
+    "tests/public/",
+    "docs/",
+    "statement.md"
   ],
   "commands": [
     "node app/build.cjs",
@@ -52,20 +53,18 @@
   "editable": [
     "app/",
     "tests/candidate/",
-    "candidate-agent/",
-    "README.md"
+    "README.md",
+    "RELEASE.md"
   ],
-  "kit": {
-    "entry": "candidate-agent/AGENTS.md",
-    "entry_bytes": 16384,
-    "files": 100,
-    "bytes": 2097152
-  },
   "zip": {
     "compressed_mib": 50,
     "expanded_mib": 250,
     "files": 10000
   },
   "claim_hours": 24,
-  "offline": true
+  "offline": true,
+  "phase_hours": [
+    22,
+    2
+  ]
 }
