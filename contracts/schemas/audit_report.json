@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "分列报告与训练核准清单",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "vendor_delivery",
+    "synthetic_rehearsal",
+    "approved"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vendor_delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_attempts",
+        "valid_runs",
+        "pass_runs",
+        "runs",
+        "tasks"
+      ],
+      "properties": {
+        "raw_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run"
+          }
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        }
+      }
+    },
+    "synthetic_rehearsal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_attempts",
+        "valid_runs",
+        "pass_runs",
+        "family_count",
+        "runs"
+      ],
+      "properties": {
+        "raw_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "family_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/practice"
+          }
+        }
+      }
+    },
+    "approved": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positives",
+        "negatives"
+      ],
+      "properties": {
+        "positives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "uniqueItems": true
+        },
+        "negatives": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "uniqueItems": true
+        }
+      }
+    }
+  },
+  "$defs": {
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance_id",
+        "version",
+        "evidence_ids",
+        "raw_attempts",
+        "valid_runs",
+        "pass_runs",
+        "verdict",
+        "reason"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "raw_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "verdict": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "incomplete",
+            "needs_recalibration"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "run": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance_id",
+        "version",
+        "evidence_ids",
+        "run_id",
+        "plan_id",
+        "replaces_run_id",
+        "reason",
+        "first_anomaly",
+        "reward",
+        "status"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaces_run_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first_anomaly": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "reward": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "eligible_positive",
+            "eligible_negative",
+            "rejected_invalid",
+            "quarantine_incomplete",
+            "quality_excluded"
+          ]
+        }
+      }
+    },
+    "practice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance_id",
+        "version",
+        "evidence_ids",
+        "run_id",
+        "plan_id",
+        "replaces_run_id",
+        "reason",
+        "first_anomaly",
+        "reward",
+        "status"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaces_run_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first_anomaly": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "reward": {
+          "enum": [
+            0,
+            1,
+            null
+          ]
+        },
+        "status": {
+          "enum": [
+            "success",
+            "wrong_answer",
+            "budget_exhausted",
+            "infra_error",
+            "task_defect",
+            "quarantine_incomplete"
+          ]
+        }
+      }
+    }
+  }
+}

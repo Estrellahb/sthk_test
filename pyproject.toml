@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "campus-eval-lab"
+version = "1.0.0"
+description = "园区能源调度与智能体评测系统"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pipeline = "pipeline.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["pipeline*", "domains*", "transforms*", "tasks*", "verifier*", "audit*", "export*", "rl_eval*"]

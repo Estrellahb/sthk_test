@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "模型配对记录与独立调度对照",
+  "type": "object",
+  "required": ["training_families", "pairs", "diagnostic"],
+  "additionalProperties": false,
+  "properties": {
+    "training_families": {
+      "type": "object",
+      "required": ["old_model", "new_model"],
+      "additionalProperties": false,
+      "properties": {
+        "old_model": {"$ref": "#/$defs/index"},
+        "new_model": {"$ref": "#/$defs/index"}
+      }
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "source_family_id", "seed", "baseline_kw", "old_run", "new_run"],
+        "additionalProperties": false,
+        "properties": {
+          "scenario_id": {"$ref": "#/$defs/id"},
+          "source_family_id": {"$ref": "#/$defs/id"},
+          "seed": {"type": "integer", "minimum": 0},
+          "baseline_kw": {"$ref": "#/$defs/dispatch"},
+          "old_run": {"$ref": "#/$defs/side"},
+          "new_run": {"$ref": "#/$defs/side"}
+        }
+      }
+    },
+    "diagnostic": {
+      "type": "object",
+      "required": ["scenario_id", "schemes", "shift", "trajectories"],
+      "additionalProperties": false,
+      "properties": {
+        "scenario_id": {"$ref": "#/$defs/id"},
+        "schemes": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["scheme_id", "building_weight", "campus_weight"],
+            "additionalProperties": false,
+            "properties": {
+              "scheme_id": {"$ref": "#/$defs/id"},
+              "building_weight": {"type": "integer", "minimum": 0, "maximum": 100},
+              "campus_weight": {"type": "integer", "minimum": 0, "maximum": 100}
+            }
+          }
+        },
+        "shift": {
+          "type": "object",
+          "required": ["before_id", "after_id"],
+          "additionalProperties": false,
+          "properties": {
+            "before_id": {"$ref": "#/$defs/id"},
+            "after_id": {"$ref": "#/$defs/id"}
+          }
+        },
+        "trajectories": {
+          "type": "object",
+          "minProperties": 3,
+          "propertyNames": {"$ref": "#/$defs/id"},
+          "additionalProperties": {
+            "type": "object",
+            "required": ["status", "dispatch_kw"],
+            "additionalProperties": false,
+            "properties": {
+              "status": {"enum": ["completed", "infra_error", "task_defect", "quarantine_incomplete"]},
+              "dispatch_kw": {}
+            },
+            "if": {"properties": {"status": {"const": "completed"}}},
+            "then": {"properties": {"dispatch_kw": {"$ref": "#/$defs/dispatch"}}},
+            "else": {"properties": {"dispatch_kw": {"type": "null"}}}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "index": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+    "hourly": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": {"type": "integer", "minimum": -10000, "maximum": 10000}
+    },
+    "dispatch": {
+      "type": "object",
+      "required": ["east", "west"],
+      "additionalProperties": false,
+      "properties": {
+        "east": {"$ref": "#/$defs/hourly"},
+        "west": {"$ref": "#/$defs/hourly"}
+      }
+    },
+    "side": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "required": ["run_id", "status", "dispatch_kw", "independent_reward"],
+          "additionalProperties": false,
+          "properties": {
+            "run_id": {"$ref": "#/$defs/id"},
+            "status": {}, "dispatch_kw": {}, "independent_reward": {}
+          },
+          "oneOf": [
+            {
+              "properties": {
+                "status": {"const": "completed"},
+                "dispatch_kw": {"$ref": "#/$defs/dispatch"},
+                "independent_reward": {"enum": [0, 1]}
+              }
+            },
+            {
+              "properties": {
+                "status": {"enum": ["wrong_answer", "budget_exceeded"]},
+                "dispatch_kw": {"type": "null"},
+                "independent_reward": {"const": 0}
+              }
+            },
+            {
+              "properties": {
+                "status": {"enum": ["infra_error", "task_defect", "quarantine_incomplete"]},
+                "dispatch_kw": {"type": "null"},
+                "independent_reward": {"type": "null"}
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

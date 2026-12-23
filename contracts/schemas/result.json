@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "答题结果 · value 在 JSON 原文必须为整数词法",
+  "type": "object",
+  "properties": {
+    "channel": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": "integer"
+    }
+  },
+  "required": [
+    "channel",
+    "value"
+  ],
+  "additionalProperties": false
+}

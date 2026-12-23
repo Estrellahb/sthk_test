@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "回放配置",
+  "type": "object",
+  "properties": {
+    "slots": {
+      "type": "object",
+      "patternProperties": {
+        "^[1-9][0-9]*$": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "enum": [
+                "estimate",
+                "budget",
+                "sample",
+                "wrong"
+              ]
+            },
+            "evidence": {
+              "enum": [
+                "node_interrupted_confirmed",
+                "missing_dependency_confirmed",
+                "unconfirmed",
+                "receipt_lost"
+              ]
+            },
+            "retry_evidence": {
+              "enum": [
+                "node_interrupted_confirmed",
+                "missing_dependency_confirmed",
+                "unconfirmed",
+                "receipt_lost"
+              ]
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "delay_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 200
+    }
+  },
+  "required": [
+    "slots",
+    "delay_ms"
+  ],
+  "additionalProperties": false
+}

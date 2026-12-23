@@ -1,0 +1,487 @@
+{
+  "material_version": "campus-1",
+  "source_family_id": "campus-power",
+  "candidates": [
+    {
+      "material_id": "site-001",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "C"
+      }
+    },
+    {
+      "material_id": "site-002",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Z",
+          "A"
+        ]
+      }
+    },
+    {
+      "material_id": "site-003",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "A",
+          "D"
+        ]
+      }
+    },
+    {
+      "material_id": "site-004",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "P",
+          "W"
+        ]
+      }
+    },
+    {
+      "material_id": "site-005",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "T"
+      }
+    },
+    {
+      "material_id": "site-006",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "H",
+        "building": "东楼",
+        "hour": 20
+      }
+    },
+    {
+      "material_id": "site-007",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "K"
+      }
+    },
+    {
+      "material_id": "site-008",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "P",
+        "building": "西楼",
+        "hour": 20
+      }
+    },
+    {
+      "material_id": "site-009",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "E",
+        "building": "东楼",
+        "hour": 20
+      }
+    },
+    {
+      "material_id": "site-010",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "D",
+          "S"
+        ]
+      }
+    },
+    {
+      "material_id": "site-011",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "D"
+      }
+    },
+    {
+      "material_id": "site-012",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "D"
+      }
+    },
+    {
+      "material_id": "site-013",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "T",
+        "building": "东楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-014",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "H"
+      }
+    },
+    {
+      "material_id": "site-015",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "H"
+      }
+    },
+    {
+      "material_id": "site-016",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "X"
+      }
+    },
+    {
+      "material_id": "site-017",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "K",
+        "building": "东楼",
+        "hour": 19
+      }
+    },
+    {
+      "material_id": "site-018",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "L",
+          "C"
+        ]
+      }
+    },
+    {
+      "material_id": "site-019",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Z"
+      }
+    },
+    {
+      "material_id": "site-020",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Z",
+          "G"
+        ]
+      }
+    },
+    {
+      "material_id": "site-021",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "R",
+        "building": "东楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-022",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "F",
+        "building": "西楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-023",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "C",
+        "building": "东楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-024",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Z",
+          "B"
+        ]
+      }
+    },
+    {
+      "material_id": "site-025",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Z",
+          "K"
+        ]
+      }
+    },
+    {
+      "material_id": "site-026",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Z"
+      }
+    },
+    {
+      "material_id": "site-027",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Z"
+      }
+    },
+    {
+      "material_id": "site-028",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "H",
+        "building": "西楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-029",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "W"
+      }
+    },
+    {
+      "material_id": "site-030",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "U"
+      }
+    },
+    {
+      "material_id": "site-031",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "Y",
+        "building": "东楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-032",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "H"
+      }
+    },
+    {
+      "material_id": "site-033",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "F"
+      }
+    },
+    {
+      "material_id": "site-034",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Y"
+      }
+    },
+    {
+      "material_id": "site-035",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "A",
+          "P"
+        ]
+      }
+    },
+    {
+      "material_id": "site-036",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "S",
+        "building": "西楼",
+        "hour": 19
+      }
+    },
+    {
+      "material_id": "site-037",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Y",
+          "W"
+        ]
+      }
+    },
+    {
+      "material_id": "site-038",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "Z",
+          "K"
+        ]
+      }
+    },
+    {
+      "material_id": "site-039",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Y"
+      }
+    },
+    {
+      "material_id": "site-040",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "L",
+          "K"
+        ]
+      }
+    },
+    {
+      "material_id": "site-041",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "G",
+          "D"
+        ]
+      }
+    },
+    {
+      "material_id": "site-042",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "H",
+        "building": "东楼",
+        "hour": 20
+      }
+    },
+    {
+      "material_id": "site-043",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "C",
+        "building": "东楼",
+        "hour": 19
+      }
+    },
+    {
+      "material_id": "site-044",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "P",
+        "building": "东楼",
+        "hour": 17
+      }
+    },
+    {
+      "material_id": "site-045",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "S",
+        "building": "西楼",
+        "hour": 18
+      }
+    },
+    {
+      "material_id": "site-046",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "L",
+          "C"
+        ]
+      }
+    },
+    {
+      "material_id": "site-047",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "E",
+          "W"
+        ]
+      }
+    },
+    {
+      "material_id": "site-048",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "V",
+        "building": "西楼",
+        "hour": 18
+      }
+    },
+    {
+      "material_id": "site-049",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "P",
+          "L"
+        ]
+      }
+    },
+    {
+      "material_id": "site-050",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "S",
+        "building": "西楼",
+        "hour": 18
+      }
+    },
+    {
+      "material_id": "site-051",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "T"
+      }
+    },
+    {
+      "material_id": "site-052",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "P",
+        "building": "西楼",
+        "hour": 20
+      }
+    },
+    {
+      "material_id": "site-053",
+      "difficulty": "hard",
+      "params": {
+        "strategies": [
+          "S",
+          "K"
+        ]
+      }
+    },
+    {
+      "material_id": "site-054",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "Y"
+      }
+    },
+    {
+      "material_id": "site-055",
+      "difficulty": "advanced",
+      "params": {
+        "strategy": "K"
+      }
+    },
+    {
+      "material_id": "site-056",
+      "difficulty": "basic",
+      "params": {
+        "strategy": "Y",
+        "building": "东楼",
+        "hour": 18
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "license_id": "arc",
+    "policy": "trainable",
+    "outbound": true,
+    "train": true,
+    "purchase_negatives": true,
+    "evidence_id": "license-arc"
+  },
+  {
+    "license_id": "vale",
+    "policy": "trainable",
+    "outbound": true,
+    "train": true,
+    "purchase_negatives": false,
+    "evidence_id": "license-vale"
+  },
+  {
+    "license_id": "shelf",
+    "policy": "local_review_only",
+    "outbound": false,
+    "train": false,
+    "purchase_negatives": false,
+    "evidence_id": "license-shelf"
+  },
+  {
+    "license_id": "wing",
+    "policy": "blocked_no_train",
+    "outbound": true,
+    "train": false,
+    "purchase_negatives": false,
+    "evidence_id": "license-wing"
+  },
+  {
+    "license_id": "bay",
+    "policy": "unlicensed",
+    "outbound": false,
+    "train": false,
+    "purchase_negatives": false,
+    "evidence_id": "license-bay"
+  },
+  {
+    "license_id": "elm",
+    "policy": "trainable",
+    "outbound": true,
+    "train": false,
+    "purchase_negatives": false,
+    "evidence_id": "license-elm"
+  }
+]

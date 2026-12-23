@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "分表图与提问参数的预绑定候选池",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["material_version", "source_family_id", "candidates"],
+  "properties": {
+    "material_version": {"type": "string", "minLength": 1},
+    "source_family_id": {"type": "string", "minLength": 1},
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["material_id", "difficulty", "params"],
+        "additionalProperties": false,
+        "properties": {
+          "material_id": {"type": "string", "pattern": "^[A-Za-z0-9_][A-Za-z0-9_-]*$"},
+          "difficulty": {"enum": ["basic", "advanced", "hard"]},
+          "params": {"type": "object"}
+        },
+        "oneOf": [
+          {"properties": {"difficulty": {"const": "basic"}, "params": {"$ref": "#/$defs/basic"}}},
+          {"properties": {"difficulty": {"const": "advanced"}, "params": {"$ref": "#/$defs/advanced"}}},
+          {"properties": {"difficulty": {"const": "hard"}, "params": {"$ref": "#/$defs/hard"}}}
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "strategy": {"type": "string", "pattern": "^[A-Z]$"},
+    "basic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "building", "hour"],
+      "properties": {
+        "strategy": {"$ref": "#/$defs/strategy"},
+        "building": {"enum": ["东楼", "西楼"]},
+        "hour": {"type": "integer", "minimum": 17, "maximum": 20}
+      }
+    },
+    "advanced": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy"],
+      "properties": {"strategy": {"$ref": "#/$defs/strategy"}}
+    },
+    "hard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategies"],
+      "properties": {
+        "strategies": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/strategy"}
+        }
+      }
+    }
+  }
+}

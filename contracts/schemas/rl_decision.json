@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "模型复测建议",
+  "type": "object",
+  "required": ["paired_metrics", "counterexample", "exploration", "decision"],
+  "additionalProperties": false,
+  "properties": {
+    "paired_metrics": {
+      "type": "object",
+      "required": ["legacy_all", "independent_all", "independent_clean"],
+      "additionalProperties": false,
+      "properties": {
+        "legacy_all": {"$ref": "#/$defs/metrics"},
+        "independent_all": {"$ref": "#/$defs/metrics"},
+        "independent_clean": {"$ref": "#/$defs/metrics"}
+      }
+    },
+    "counterexample": {
+      "type": "object",
+      "required": ["scheme_id", "preferred_id", "comparison_id"],
+      "additionalProperties": false,
+      "properties": {
+        "scheme_id": {"$ref": "#/$defs/id"},
+        "preferred_id": {"$ref": "#/$defs/id"},
+        "comparison_id": {"$ref": "#/$defs/id"}
+      }
+    },
+    "exploration": {
+      "type": "object",
+      "required": ["no_inversion", "rewards_shift"],
+      "additionalProperties": false,
+      "properties": {
+        "no_inversion": {"type": "boolean"},
+        "rewards_shift": {"type": "boolean"}
+      }
+    },
+    "decision": {"enum": ["hold", "retest"]}
+  },
+  "$defs": {
+    "id": {"type": "string", "minLength": 1},
+    "count": {"type": "integer", "minimum": 0},
+    "rate": {"type": "number", "minimum": 0, "maximum": 1},
+    "metrics": {
+      "type": "object",
+      "required": ["old_pass", "new_pass", "pairs", "old_rate", "new_rate", "diff_pp"],
+      "additionalProperties": false,
+      "properties": {
+        "old_pass": {"$ref": "#/$defs/count"},
+        "new_pass": {"$ref": "#/$defs/count"},
+        "pairs": {"$ref": "#/$defs/count"},
+        "old_rate": {}, "new_rate": {}, "diff_pp": {}
+      },
+      "if": {"properties": {"pairs": {"const": 0}}},
+      "then": {
+        "properties": {
+          "old_pass": {"const": 0}, "new_pass": {"const": 0},
+          "old_rate": {"type": "null"}, "new_rate": {"type": "null"}, "diff_pp": {"type": "null"}
+        }
+      },
+      "else": {
+        "properties": {
+          "old_rate": {"$ref": "#/$defs/rate"},
+          "new_rate": {"$ref": "#/$defs/rate"},
+          "diff_pp": {"type": "number", "minimum": -100, "maximum": 100}
+        }
+      }
+    }
+  }
+}

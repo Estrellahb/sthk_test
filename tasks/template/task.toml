@@ -1,0 +1,26 @@
+schema_version = "1.4"
+artifacts = ["/app/output"]
+
+[task]
+name = "campus/__INSTANCE__"
+description = "园区分表记录复核"
+
+[agent]
+timeout_sec = 60
+
+[environment]
+cpus = 1
+memory_mb = 256
+network_mode = "no-network"
+workdir = "/app"
+
+[verifier]
+timeout_sec = 30
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+cpus = 1
+memory_mb = 256
+network_mode = "no-network"
+workdir = "/app"

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "执行器观测日志",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "seq": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "timestamp_ns": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "plan_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "run_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "event": {
+        "type": "string",
+        "minLength": 1
+      },
+      "detail": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "seq",
+      "timestamp_ns",
+      "plan_id",
+      "run_id",
+      "event",
+      "detail"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "evidence_id": "cabinet-1",
+    "source_family_id": "basin",
+    "repo": "confluence/gate-rack",
+    "base_commit": "02bd13c",
+    "issue_or_pr": "PR-22",
+    "instruction": "compare signed readings from two reservoir gates after scaling each by its gain then report the larger channel and value"
+  },
+  {
+    "evidence_id": "cabinet-2",
+    "source_family_id": "springs",
+    "repo": "confluence/water-line",
+    "base_commit": "4d0f9a2",
+    "issue_or_pr": "PR-61",
+    "instruction": "Find the largest corrected spring flow in a pair of channels."
+  },
+  {
+    "evidence_id": "cabinet-3",
+    "source_family_id": "reed",
+    "repo": "confluence/reed-bed",
+    "base_commit": "fd17b32",
+    "issue_or_pr": "PR-21",
+    "instruction": "Identify the shallower of the two wetland basins after staff gauge conversion."
+  }
+]

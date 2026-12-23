@@ -1,0 +1,16 @@
+{
+  "slots": {
+    "1": {
+      "action": "sample",
+      "evidence": "node_interrupted_confirmed"
+    },
+    "2": {
+      "action": "wrong"
+    },
+    "3": {
+      "action": "sample",
+      "evidence": "receipt_lost"
+    }
+  },
+  "delay_ms": 0
+}

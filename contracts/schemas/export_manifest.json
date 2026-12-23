@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "导出清单",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "batch_id",
+    "include_negatives",
+    "received",
+    "exported"
+  ],
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "include_negatives": {
+      "type": "boolean"
+    },
+    "received": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "raw_attempts",
+        "valid_runs",
+        "pass_runs",
+        "reported",
+        "tasks"
+      ],
+      "properties": {
+        "raw_attempts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valid_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pass_runs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reported": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tasks": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "exported": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positives",
+        "negatives"
+      ],
+      "properties": {
+        "positives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/positive"
+          }
+        },
+        "negatives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/negative"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "positive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "path"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^positives/[a-zA-Z0-9_-]+\\.json$"
+        }
+      }
+    },
+    "negative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "run_id",
+        "path"
+      ],
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^negatives/[a-zA-Z0-9_-]+\\.json$"
+        }
+      }
+    }
+  }
+}

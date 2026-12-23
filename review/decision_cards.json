@@ -1,0 +1,16 @@
+{
+  "data": {
+    "problem": "",
+    "judgment": "",
+    "location": "",
+    "verification": "tests.test_candidate.CandidateTests.test_data",
+    "boundaries": ""
+  },
+  "recovery": {
+    "problem": "",
+    "judgment": "",
+    "location": "",
+    "verification": "tests.test_candidate.CandidateTests.test_recovery",
+    "boundaries": ""
+  }
+}

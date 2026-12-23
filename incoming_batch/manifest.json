@@ -1,0 +1,1978 @@
+{
+  "batch_id": "field-survey-07",
+  "batch_kind": "vendor_delivery",
+  "target_model": "Zephyr-36-12",
+  "protocol_header": "FIELD/2 :: Read input.csv offline. Submit one channel and one signed integer in result.json.",
+  "tasks": [
+    {
+      "instance_id": "field-111",
+      "version": "v1",
+      "source_family_id": "arches",
+      "repo": "confluence/arches-deck",
+      "base_commit": "1a8d336",
+      "issue_or_pr": "PR-61",
+      "instruction": "For arch span change, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "111-p1",
+        "111-p2",
+        "111-p3",
+        "111-p4",
+        "111-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-111",
+      "program": [
+        "read input.csv",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N28",
+            28,
+            1
+          ],
+          [
+            "H29",
+            13,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N28",
+            57,
+            3
+          ],
+          [
+            "H29",
+            27,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N28",
+            -28,
+            1
+          ],
+          [
+            "H29",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-149",
+      "version": "v1",
+      "source_family_id": "delta",
+      "repo": "confluence/delta-deck",
+      "base_commit": "1580fcd",
+      "issue_or_pr": "PR-46",
+      "instruction": "For delta current velocity, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "149-p1",
+        "149-p2",
+        "149-p3",
+        "149-p4",
+        "149-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-149",
+      "program": [
+        "read input.csv",
+        "absolute",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N13",
+            13,
+            1
+          ],
+          [
+            "H14",
+            6,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N13",
+            27,
+            3
+          ],
+          [
+            "H14",
+            13,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N13",
+            -13,
+            1
+          ],
+          [
+            "H14",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-212",
+      "version": "v1",
+      "source_family_id": "heath",
+      "repo": "confluence/heath-deck",
+      "base_commit": "44c57d8",
+      "issue_or_pr": "PR-66",
+      "instruction": "For heath soil salinity, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "212-p1",
+        "212-p2",
+        "212-p3",
+        "212-p4",
+        "212-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-212",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N33",
+            33,
+            1
+          ],
+          [
+            "H34",
+            16,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N33",
+            67,
+            3
+          ],
+          [
+            "H34",
+            33,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N33",
+            -33,
+            1
+          ],
+          [
+            "H34",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-232",
+      "version": "v1",
+      "source_family_id": "ford",
+      "repo": "confluence/ford-deck",
+      "base_commit": "730a156",
+      "issue_or_pr": "PR-62",
+      "instruction": "For ford runout, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "232-p1",
+        "232-p2",
+        "232-p3",
+        "232-p4",
+        "232-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-232",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N29",
+            29,
+            1
+          ],
+          [
+            "H30",
+            14,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N29",
+            59,
+            3
+          ],
+          [
+            "H30",
+            29,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N29",
+            -29,
+            1
+          ],
+          [
+            "H30",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-326",
+      "version": "v1",
+      "source_family_id": "marsh",
+      "repo": "confluence/marsh-deck",
+      "base_commit": "e0dbbd0",
+      "issue_or_pr": "PR-45",
+      "instruction": "For marsh clearance, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "326-p1",
+        "326-p2",
+        "326-p3",
+        "326-p4",
+        "326-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-326",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N12",
+            12,
+            1
+          ],
+          [
+            "H13",
+            5,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N12",
+            25,
+            3
+          ],
+          [
+            "H13",
+            11,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N12",
+            -12,
+            1
+          ],
+          [
+            "H13",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-337",
+      "version": "v1",
+      "source_family_id": "cliff",
+      "repo": "confluence/cliff-deck",
+      "base_commit": "c1efc2d",
+      "issue_or_pr": "PR-49",
+      "instruction": "For wind drift at cliff shelters, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "337-p1",
+        "337-p2",
+        "337-p3",
+        "337-p4",
+        "337-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-337",
+      "program": [
+        "read input.csv",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N16",
+            16,
+            1
+          ],
+          [
+            "H17",
+            7,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N16",
+            33,
+            3
+          ],
+          [
+            "H17",
+            15,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N16",
+            -16,
+            1
+          ],
+          [
+            "H17",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-348",
+      "version": "v1",
+      "source_family_id": "glade",
+      "repo": "confluence/glade-deck",
+      "base_commit": "df195a2",
+      "issue_or_pr": "PR-64",
+      "instruction": "For glade evaporation, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "348-p1",
+        "348-p2",
+        "348-p3",
+        "348-p4",
+        "348-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-348",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N31",
+            31,
+            1
+          ],
+          [
+            "H32",
+            15,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N31",
+            63,
+            3
+          ],
+          [
+            "H32",
+            31,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N31",
+            -31,
+            1
+          ],
+          [
+            "H32",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-376",
+      "version": "v1",
+      "source_family_id": "spurs",
+      "repo": "confluence/spurs-deck",
+      "base_commit": "052d16e",
+      "issue_or_pr": "PR-43",
+      "instruction": "For branch canal draw, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "shelf",
+      "frozen_plans": [
+        "376-p1",
+        "376-p2",
+        "376-p3",
+        "376-p4",
+        "376-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-376",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N10",
+            10,
+            1
+          ],
+          [
+            "H11",
+            4,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N10",
+            21,
+            3
+          ],
+          [
+            "H11",
+            9,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N10",
+            -10,
+            1
+          ],
+          [
+            "H11",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-400",
+      "version": "v1",
+      "source_family_id": "basalt",
+      "repo": "confluence/water-line",
+      "base_commit": "4d0f9a2",
+      "issue_or_pr": "PR-61",
+      "instruction": "For basalt fissure opening, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "400-p1",
+        "400-p2",
+        "400-p3",
+        "400-p4",
+        "400-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-400",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N35",
+            35,
+            1
+          ],
+          [
+            "H36",
+            17,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N35",
+            71,
+            3
+          ],
+          [
+            "H36",
+            35,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N35",
+            -35,
+            1
+          ],
+          [
+            "H36",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-457",
+      "version": "v1",
+      "source_family_id": "pines",
+      "repo": "confluence/pines-deck",
+      "base_commit": "d2f07cc",
+      "issue_or_pr": "PR-55",
+      "instruction": "For pine radiation balance, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "457-p1",
+        "457-p2",
+        "457-p3",
+        "457-p4",
+        "457-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-457",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N22",
+            22,
+            1
+          ],
+          [
+            "H23",
+            10,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N22",
+            45,
+            3
+          ],
+          [
+            "H23",
+            21,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N22",
+            -22,
+            1
+          ],
+          [
+            "H23",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-460",
+      "version": "v1",
+      "source_family_id": "hill",
+      "repo": "confluence/hill-deck",
+      "base_commit": "9ce4be9",
+      "issue_or_pr": "PR-58",
+      "instruction": "For summit gust deviation, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "460-p1",
+        "460-p2",
+        "460-p3",
+        "460-p4",
+        "460-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-460",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N25",
+            25,
+            1
+          ],
+          [
+            "H26",
+            12,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N25",
+            51,
+            3
+          ],
+          [
+            "H26",
+            25,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N25",
+            -25,
+            1
+          ],
+          [
+            "H26",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-506",
+      "version": "v1",
+      "source_family_id": "pools",
+      "repo": "confluence/pools-deck",
+      "base_commit": "e468f8e",
+      "issue_or_pr": "PR-51",
+      "instruction": "For pool inflow, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "wing",
+      "frozen_plans": [
+        "506-p1",
+        "506-p2",
+        "506-p3",
+        "506-p4",
+        "506-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-506",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N18",
+            18,
+            1
+          ],
+          [
+            "H19",
+            8,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N18",
+            37,
+            3
+          ],
+          [
+            "H19",
+            17,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N18",
+            -18,
+            1
+          ],
+          [
+            "H19",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-520",
+      "version": "v1",
+      "source_family_id": "mesa",
+      "repo": "confluence/mesa-deck",
+      "base_commit": "5a0587c",
+      "issue_or_pr": "PR-63",
+      "instruction": "For mesa slope residual, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "520-p1",
+        "520-p2",
+        "520-p3",
+        "520-p4",
+        "520-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-520",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N30",
+            30,
+            1
+          ],
+          [
+            "H31",
+            14,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N30",
+            61,
+            3
+          ],
+          [
+            "H31",
+            29,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N30",
+            -30,
+            1
+          ],
+          [
+            "H31",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-531",
+      "version": "v1",
+      "source_family_id": "orchard",
+      "repo": "confluence/orchard-deck",
+      "base_commit": "03f7dd7",
+      "issue_or_pr": "PR-48",
+      "instruction": "For irrigation valve offset, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "531-p1",
+        "531-p2",
+        "531-p3",
+        "531-p4",
+        "531-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-531",
+      "program": [
+        "read input.csv",
+        "read archive.log",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N15",
+            15,
+            1
+          ],
+          [
+            "H16",
+            7,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N15",
+            31,
+            3
+          ],
+          [
+            "H16",
+            15,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N15",
+            -15,
+            1
+          ],
+          [
+            "H16",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-537",
+      "version": "v1",
+      "source_family_id": "ferry",
+      "repo": "confluence/ferry-deck",
+      "base_commit": "9571dd9",
+      "issue_or_pr": "PR-60",
+      "instruction": "For ferry crossing delay, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "537-p1",
+        "537-p2",
+        "537-p3",
+        "537-p4",
+        "537-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-537",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N27",
+            27,
+            1
+          ],
+          [
+            "H28",
+            13,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N27",
+            55,
+            3
+          ],
+          [
+            "H28",
+            27,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N27",
+            -27,
+            1
+          ],
+          [
+            "H28",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-550",
+      "version": "v1",
+      "source_family_id": "harbor",
+      "repo": "confluence/harbor-deck",
+      "base_commit": "c9adcc2",
+      "issue_or_pr": "PR-54",
+      "instruction": "For harbor lift, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "550-p1",
+        "550-p2",
+        "550-p3",
+        "550-p4",
+        "550-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-550",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N21",
+            21,
+            1
+          ],
+          [
+            "H22",
+            10,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N21",
+            43,
+            3
+          ],
+          [
+            "H22",
+            21,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N21",
+            -21,
+            1
+          ],
+          [
+            "H22",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-565",
+      "version": "v1",
+      "source_family_id": "tern",
+      "repo": "confluence/tern-deck",
+      "base_commit": "21e1591",
+      "issue_or_pr": "PR-52",
+      "instruction": "For tern nesting altitude, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "565-p1",
+        "565-p2",
+        "565-p3",
+        "565-p4",
+        "565-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-565",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N19",
+            19,
+            1
+          ],
+          [
+            "H20",
+            9,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N19",
+            39,
+            3
+          ],
+          [
+            "H20",
+            19,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N19",
+            -19,
+            1
+          ],
+          [
+            "H20",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-583",
+      "version": "v1",
+      "source_family_id": "meadow",
+      "repo": "confluence/meadow-deck",
+      "base_commit": "a688242",
+      "issue_or_pr": "PR-47",
+      "instruction": "For meadow soil tension, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "583-p1",
+        "583-p2",
+        "583-p3",
+        "583-p4",
+        "583-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-583",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N14",
+            14,
+            1
+          ],
+          [
+            "H15",
+            6,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N14",
+            29,
+            3
+          ],
+          [
+            "H15",
+            13,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N14",
+            -14,
+            1
+          ],
+          [
+            "H15",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-625",
+      "version": "v1",
+      "source_family_id": "granite",
+      "repo": "confluence/granite-deck",
+      "base_commit": "647d55b",
+      "issue_or_pr": "PR-44",
+      "instruction": "For granite ridge height, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "625-p1",
+        "625-p2",
+        "625-p3",
+        "625-p4",
+        "625-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-625",
+      "program": [
+        "emit N11 11"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N11",
+            11,
+            1
+          ],
+          [
+            "H12",
+            5,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N11",
+            23,
+            3
+          ],
+          [
+            "H12",
+            11,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N11",
+            -11,
+            1
+          ],
+          [
+            "H12",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-629",
+      "version": "v1",
+      "source_family_id": "grove",
+      "repo": "confluence/grove-deck",
+      "base_commit": "835a531",
+      "issue_or_pr": "PR-65",
+      "instruction": "For orchard row moisture, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "elm",
+      "frozen_plans": [
+        "629-p1",
+        "629-p2",
+        "629-p3",
+        "629-p4",
+        "629-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-629",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N32",
+            32,
+            1
+          ],
+          [
+            "H33",
+            15,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N32",
+            65,
+            3
+          ],
+          [
+            "H33",
+            31,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N32",
+            -32,
+            1
+          ],
+          [
+            "H33",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-690",
+      "version": "v2",
+      "source_family_id": "flats",
+      "repo": "confluence/flats-deck",
+      "base_commit": "81856ea",
+      "issue_or_pr": "PR-57",
+      "instruction": "For tidal flat sediment gain, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "690-p1",
+        "690-p2",
+        "690-p3",
+        "690-p4",
+        "690-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-690",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N24",
+            24,
+            1
+          ],
+          [
+            "H25",
+            11,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N24",
+            49,
+            3
+          ],
+          [
+            "H25",
+            23,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N24",
+            -24,
+            1
+          ],
+          [
+            "H25",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-739",
+      "version": "v1",
+      "source_family_id": "loch",
+      "repo": "confluence/loch-deck",
+      "base_commit": "cf13107",
+      "issue_or_pr": "PR-56",
+      "instruction": "For loch drawdown, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "bay",
+      "frozen_plans": [
+        "739-p1",
+        "739-p2",
+        "739-p3",
+        "739-p4",
+        "739-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-739",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N23",
+            23,
+            1
+          ],
+          [
+            "H24",
+            11,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N23",
+            47,
+            3
+          ],
+          [
+            "H24",
+            23,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N23",
+            -23,
+            1
+          ],
+          [
+            "H24",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-773",
+      "version": "v1",
+      "source_family_id": "reed",
+      "repo": "confluence/reed-deck",
+      "base_commit": "0205b93",
+      "issue_or_pr": "PR-50",
+      "instruction": "For reed pond level, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "773-p1",
+        "773-p2",
+        "773-p3",
+        "773-p4",
+        "773-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-773",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N17",
+            17,
+            1
+          ],
+          [
+            "H18",
+            8,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N17",
+            35,
+            3
+          ],
+          [
+            "H18",
+            17,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N17",
+            -17,
+            1
+          ],
+          [
+            "H18",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-820",
+      "version": "v1",
+      "source_family_id": "cove",
+      "repo": "confluence/cove-deck",
+      "base_commit": "26fba17",
+      "issue_or_pr": "PR-53",
+      "instruction": "For cove gate delay, report the channel with the min signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "820-p1",
+        "820-p2",
+        "820-p3",
+        "820-p4",
+        "820-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-820",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N20",
+            20,
+            1
+          ],
+          [
+            "H21",
+            9,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N20",
+            41,
+            3
+          ],
+          [
+            "H21",
+            19,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N20",
+            -20,
+            1
+          ],
+          [
+            "H21",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-906",
+      "version": "v1",
+      "source_family_id": "pine",
+      "repo": "confluence/pine-deck",
+      "base_commit": "9d1942f",
+      "issue_or_pr": "PR-67",
+      "instruction": "For pinecone density anomaly, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "906-p1",
+        "906-p2",
+        "906-p3",
+        "906-p4",
+        "906-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-906",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N34",
+            34,
+            1
+          ],
+          [
+            "H35",
+            16,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N34",
+            69,
+            3
+          ],
+          [
+            "H35",
+            33,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N34",
+            -34,
+            1
+          ],
+          [
+            "H35",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-943",
+      "version": "v1",
+      "source_family_id": "gates",
+      "repo": "confluence/gate-rack",
+      "base_commit": "02bd13c",
+      "issue_or_pr": "PR-33",
+      "instruction": "compare signed readings from two reservoir gates after scaling each by its gain then report smaller product with identifier",
+      "license_id": "vale",
+      "frozen_plans": [
+        "943-p1",
+        "943-p2",
+        "943-p3",
+        "943-p4",
+        "943-p5"
+      ],
+      "direction": "min",
+      "evidence_id": "freeze-943",
+      "program": [
+        "read input.csv",
+        "scale",
+        "min",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N8",
+            8,
+            1
+          ],
+          [
+            "H9",
+            3,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N8",
+            17,
+            3
+          ],
+          [
+            "H9",
+            7,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N8",
+            -8,
+            1
+          ],
+          [
+            "H9",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-946",
+      "version": "v1",
+      "source_family_id": "clay",
+      "repo": "confluence/clay-deck",
+      "base_commit": "6e43e07",
+      "issue_or_pr": "PR-59",
+      "instruction": "For clay bed water content, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "946-p1",
+        "946-p2",
+        "946-p3",
+        "946-p4",
+        "946-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-946",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N26",
+            26,
+            1
+          ],
+          [
+            "H27",
+            12,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N26",
+            53,
+            3
+          ],
+          [
+            "H27",
+            25,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N26",
+            -26,
+            1
+          ],
+          [
+            "H27",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-961",
+      "version": "v1",
+      "source_family_id": "pumping",
+      "repo": "confluence/pumping-deck",
+      "base_commit": "e50d410",
+      "issue_or_pr": "PR-42",
+      "instruction": "compare signed readings from two reservoir gates after scaling each by its gain then report the higher product plus key",
+      "license_id": "arc",
+      "frozen_plans": [
+        "961-p1",
+        "961-p2",
+        "961-p3",
+        "961-p4",
+        "961-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-961",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N9",
+            9,
+            1
+          ],
+          [
+            "H10",
+            4,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N9",
+            19,
+            3
+          ],
+          [
+            "H10",
+            9,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N9",
+            -9,
+            1
+          ],
+          [
+            "H10",
+            2,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "instance_id": "field-965",
+      "version": "v1",
+      "source_family_id": "estuary",
+      "repo": "confluence/estuary-deck",
+      "base_commit": "a62d7ee",
+      "issue_or_pr": "PR-40",
+      "instruction": "For lateral drift at the estuary buoys, report the channel with the max signed reading times gain and its scaled value.",
+      "license_id": "arc",
+      "frozen_plans": [
+        "965-p1",
+        "965-p2",
+        "965-p3",
+        "965-p4",
+        "965-p5"
+      ],
+      "direction": "max",
+      "evidence_id": "freeze-965",
+      "program": [
+        "read input.csv",
+        "scale",
+        "max",
+        "emit"
+      ],
+      "inputs": {
+        "original": [
+          [
+            "N7",
+            7,
+            1
+          ],
+          [
+            "H8",
+            3,
+            1
+          ]
+        ],
+        "shift": [
+          [
+            "N7",
+            15,
+            3
+          ],
+          [
+            "H8",
+            7,
+            3
+          ]
+        ],
+        "flip": [
+          [
+            "N7",
+            -7,
+            1
+          ],
+          [
+            "H8",
+            2,
+            1
+          ]
+        ]
+      }
+    }
+  ],
+  "reported_run_ids": [
+    "obs-111-1",
+    "obs-111-2",
+    "obs-111-3",
+    "obs-111-4",
+    "obs-111-5",
+    "obs-149-1",
+    "obs-149-2",
+    "obs-149-3",
+    "obs-149-4",
+    "obs-149-5",
+    "obs-212-1",
+    "obs-212-2",
+    "obs-212-3",
+    "obs-212-4",
+    "obs-212-5",
+    "obs-232-1",
+    "obs-232-2",
+    "obs-232-3",
+    "obs-232-4",
+    "obs-232-5",
+    "obs-326-1",
+    "obs-326-2",
+    "obs-326-3",
+    "obs-326-4",
+    "obs-326-5",
+    "obs-337-1",
+    "obs-337-2",
+    "obs-337-3",
+    "obs-337-4",
+    "obs-337-5",
+    "obs-348-1",
+    "obs-348-2",
+    "obs-348-3",
+    "obs-348-4",
+    "obs-348-5",
+    "obs-376-1",
+    "obs-376-2",
+    "obs-376-3",
+    "obs-376-4",
+    "obs-376-5",
+    "obs-400-1",
+    "obs-400-2",
+    "obs-400-3",
+    "obs-400-4",
+    "obs-400-5",
+    "obs-457-1",
+    "obs-457-2",
+    "obs-457-3",
+    "obs-457-4",
+    "obs-457-5",
+    "obs-460-1",
+    "obs-460-2",
+    "obs-506-1",
+    "obs-506-2",
+    "obs-506-3",
+    "obs-506-4",
+    "obs-506-5",
+    "obs-520-1",
+    "obs-520-2",
+    "obs-520-3",
+    "obs-520-4",
+    "obs-520-5",
+    "obs-520-6",
+    "obs-531-1",
+    "obs-531-2",
+    "obs-531-3",
+    "obs-531-4",
+    "obs-531-5",
+    "obs-537-1",
+    "obs-537-2",
+    "obs-537-3",
+    "obs-537-4",
+    "obs-537-5",
+    "obs-550-1",
+    "obs-550-2",
+    "obs-550-3",
+    "obs-550-4",
+    "obs-550-5",
+    "obs-550-6",
+    "obs-565-1",
+    "obs-565-2",
+    "obs-565-3",
+    "obs-565-4",
+    "obs-565-5",
+    "obs-583-1",
+    "obs-583-2",
+    "obs-583-3",
+    "obs-583-4",
+    "obs-583-5",
+    "obs-625-1",
+    "obs-625-2",
+    "obs-625-3",
+    "obs-625-4",
+    "obs-625-5",
+    "obs-629-1",
+    "obs-629-2",
+    "obs-629-3",
+    "obs-629-4",
+    "obs-629-5",
+    "obs-690-1",
+    "obs-690-2",
+    "obs-690-3",
+    "obs-690-4",
+    "obs-690-5",
+    "obs-739-1",
+    "obs-739-2",
+    "obs-739-3",
+    "obs-739-4",
+    "obs-739-5",
+    "obs-773-1",
+    "obs-773-2",
+    "obs-773-3",
+    "obs-773-4",
+    "obs-773-5",
+    "obs-820-1",
+    "obs-820-2",
+    "obs-820-3",
+    "obs-820-4",
+    "obs-820-5",
+    "obs-820-6",
+    "obs-906-1",
+    "obs-906-2",
+    "obs-906-3",
+    "obs-906-4",
+    "obs-906-5",
+    "obs-943-1",
+    "obs-943-2",
+    "obs-943-3",
+    "obs-943-4",
+    "obs-943-5",
+    "obs-946-1",
+    "obs-946-2",
+    "obs-946-3",
+    "obs-946-4",
+    "obs-946-5",
+    "obs-961-1",
+    "obs-961-2",
+    "obs-961-3",
+    "obs-961-4",
+    "obs-961-5",
+    "obs-965-1",
+    "obs-965-2",
+    "obs-965-3",
+    "obs-965-4",
+    "obs-965-5"
+  ]
+}

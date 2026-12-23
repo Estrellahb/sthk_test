@@ -1,0 +1,23 @@
+{
+  "slots": {
+    "1": {
+      "evidence": "node_interrupted_confirmed"
+    },
+    "2": {
+      "action": "wrong"
+    },
+    "3": {
+      "evidence": "receipt_lost"
+    },
+    "4": {
+      "action": "budget"
+    },
+    "5": {
+      "evidence": "unconfirmed"
+    },
+    "6": {
+      "evidence": "missing_dependency_confirmed"
+    }
+  },
+  "delay_ms": 8
+}

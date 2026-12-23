@@ -1,0 +1,565 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "历史到货档案（按文件名组织，JSONL 逐行解码成数组）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "manifest.json",
+    "events.jsonl",
+    "history.json",
+    "authorizations.json"
+  ],
+  "properties": {
+    "manifest.json": {
+      "$ref": "#/$defs/manifest"
+    },
+    "events.jsonl": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    },
+    "history.json": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/history"
+      }
+    },
+    "authorizations.json": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/grant"
+      }
+    }
+  },
+  "$defs": {
+    "manifest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "batch_id",
+        "batch_kind",
+        "target_model",
+        "protocol_header",
+        "tasks",
+        "reported_run_ids"
+      ],
+      "properties": {
+        "batch_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "batch_kind": {
+          "const": "vendor_delivery"
+        },
+        "target_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "protocol_header": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tasks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/task"
+          }
+        },
+        "reported_run_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_family_id",
+        "repo",
+        "base_commit",
+        "issue_or_pr",
+        "instruction",
+        "evidence_id"
+      ],
+      "properties": {
+        "source_family_id": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "base_commit": {
+          "type": "string"
+        },
+        "issue_or_pr": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "license_id",
+        "policy",
+        "outbound",
+        "train",
+        "purchase_negatives",
+        "evidence_id"
+      ],
+      "properties": {
+        "license_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "policy": {
+          "enum": [
+            "trainable",
+            "blocked_no_train",
+            "local_review_only",
+            "unlicensed"
+          ]
+        },
+        "outbound": {
+          "type": "boolean"
+        },
+        "train": {
+          "type": "boolean"
+        },
+        "purchase_negatives": {
+          "type": "boolean"
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "task": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_family_id",
+        "repo",
+        "base_commit",
+        "issue_or_pr",
+        "instruction",
+        "evidence_id",
+        "instance_id",
+        "version",
+        "license_id",
+        "frozen_plans",
+        "direction",
+        "program",
+        "inputs"
+      ],
+      "properties": {
+        "source_family_id": {
+          "type": "string"
+        },
+        "repo": {
+          "type": "string"
+        },
+        "base_commit": {
+          "type": "string"
+        },
+        "issue_or_pr": {
+          "type": "string"
+        },
+        "instruction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frozen_plans": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 5,
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "direction": {
+          "enum": [
+            "min",
+            "max"
+          ]
+        },
+        "program": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "inputs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "original",
+            "shift",
+            "flip"
+          ],
+          "properties": {
+            "original": {
+              "$ref": "#/$defs/table"
+            },
+            "shift": {
+              "$ref": "#/$defs/table"
+            },
+            "flip": {
+              "$ref": "#/$defs/table"
+            }
+          }
+        }
+      }
+    },
+    "table": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "prefixItems": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "integer"
+          },
+          {
+            "type": "integer",
+            "minimum": 1
+          }
+        ],
+        "minItems": 3,
+        "maxItems": 3
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance_id",
+        "version",
+        "run_id",
+        "batch_kind",
+        "plan_id",
+        "replaces_run_id",
+        "evidence_id",
+        "gateway",
+        "calls",
+        "terminal",
+        "fault",
+        "artifact",
+        "independent"
+      ],
+      "properties": {
+        "instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "batch_kind": {
+          "const": "vendor_delivery"
+        },
+        "plan_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "replaces_run_id": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          ]
+        },
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gateway": {
+          "$ref": "#/$defs/gateway"
+        },
+        "calls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        },
+        "terminal": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "status",
+                "claimed_reward"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "status": {
+                  "enum": [
+                    "interrupted",
+                    "completed",
+                    "budget_exhausted"
+                  ]
+                },
+                "claimed_reward": {
+                  "enum": [
+                    0,
+                    1,
+                    null
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "fault": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "evidence_id",
+                "observation"
+              ],
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "observation": {
+                  "enum": [
+                    "node_interrupted",
+                    "image_missing_dependency",
+                    "cause_unknown"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "artifact": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "result"
+          ],
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "result": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "channel",
+                    "value"
+                  ],
+                  "properties": {
+                    "channel": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "value": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "independent": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "evidence_id",
+            "version",
+            "reward"
+          ],
+          "properties": {
+            "evidence_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "reward": {
+              "enum": [
+                0,
+                1,
+                null
+              ]
+            }
+          }
+        }
+      }
+    },
+    "gateway": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "kind",
+        "requested_model",
+        "reported_model",
+        "session_id",
+        "system_header",
+        "packet_complete",
+        "headers"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "direct",
+            "relay"
+          ]
+        },
+        "requested_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reported_model": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system_header": {
+          "type": "string",
+          "minLength": 1
+        },
+        "packet_complete": {
+          "type": "boolean"
+        },
+        "headers": {
+          "type": "object"
+        }
+      }
+    },
+    "call": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "session_id",
+        "tool",
+        "args",
+        "raw",
+        "echo",
+        "exit_code",
+        "protocol_error",
+        "state",
+        "artifact"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "session_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tool": {
+          "type": "string",
+          "minLength": 1
+        },
+        "args": {
+          "type": "object"
+        },
+        "raw": {
+          "type": "string"
+        },
+        "echo": {
+          "type": "string"
+        },
+        "exit_code": {
+          "type": "integer"
+        },
+        "protocol_error": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "artifact": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

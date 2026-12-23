@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "回放与恢复 · 尝试记录",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "instance_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "version": {
+        "type": "string",
+        "minLength": 1
+      },
+      "source_family_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "plan_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "batch_kind": {
+        "const": "synthetic_rehearsal"
+      },
+      "run_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "replaces_run_id": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "status": {
+        "enum": [
+          "success",
+          "wrong_answer",
+          "budget_exhausted",
+          "infra_error",
+          "task_defect",
+          "quarantine_incomplete"
+        ]
+      },
+      "reward": {
+        "enum": [
+          0,
+          1,
+          null
+        ]
+      },
+      "evidence_ids": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "evidence": {
+        "type": "string",
+        "minLength": 1
+      },
+      "failed_step": {
+        "enum": [
+          "generate",
+          "grade"
+        ]
+      },
+      "disabled": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "instance_id",
+      "version",
+      "source_family_id",
+      "plan_id",
+      "batch_kind",
+      "run_id",
+      "replaces_run_id",
+      "status",
+      "reward",
+      "evidence_ids"
+    ],
+    "additionalProperties": false
+  }
+}

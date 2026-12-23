@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "生成清单",
+  "type": "object",
+  "properties": {
+    "batch_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "batch_kind": {
+      "const": "synthetic_rehearsal"
+    },
+    "seed": {
+      "type": "integer"
+    },
+    "delay_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "instance_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "material_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_family_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "difficulty": {
+            "enum": [
+              "basic",
+              "advanced",
+              "hard"
+            ]
+          },
+          "params": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "strategy": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "building": {
+                    "enum": [
+                      "东楼",
+                      "西楼"
+                    ]
+                  },
+                  "hour": {
+                    "enum": [
+                      17,
+                      18,
+                      19,
+                      20
+                    ]
+                  }
+                },
+                "required": [
+                  "strategy",
+                  "building",
+                  "hour"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "strategy": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "strategy"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "strategies": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "strategies"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "image": {
+            "type": "string",
+            "minLength": 1
+          },
+          "table": {
+            "type": "string",
+            "minLength": 1
+          },
+          "prompt": {
+            "type": "string",
+            "minLength": 1
+          },
+          "plan_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "batch_kind": {
+            "const": "synthetic_rehearsal"
+          },
+          "version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "slot": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "permission": {
+            "enum": [
+              "evaluate",
+              "denied"
+            ]
+          },
+          "simulation": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "enum": [
+                  "estimate",
+                  "budget",
+                  "sample",
+                  "wrong"
+                ]
+              },
+              "evidence": {
+                "enum": [
+                  "node_interrupted_confirmed",
+                  "missing_dependency_confirmed",
+                  "unconfirmed",
+                  "receipt_lost"
+                ]
+              },
+              "retry_evidence": {
+                "enum": [
+                  "node_interrupted_confirmed",
+                  "missing_dependency_confirmed",
+                  "unconfirmed",
+                  "receipt_lost"
+                ]
+              }
+            },
+            "required": [],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "instance_id",
+          "material_id",
+          "material_version",
+          "source_family_id",
+          "difficulty",
+          "params",
+          "image",
+          "table",
+          "prompt",
+          "plan_id",
+          "batch_kind",
+          "version",
+          "slot",
+          "permission",
+          "simulation"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "batch_id",
+    "batch_kind",
+    "seed",
+    "delay_ms",
+    "plans"
+  ],
+  "additionalProperties": false
+}

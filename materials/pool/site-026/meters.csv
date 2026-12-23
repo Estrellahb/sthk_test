@@ -1,0 +1,5 @@
+meter_id,building,kw_per_tick,valid
+M98,东楼,0,0
+M97,西楼,7,0
+M78,西楼,2,1
+M75,东楼,1,1
